@@ -1,9 +1,13 @@
 """Checks the parallel import rules on the generated graph.
 
-Parallel imports take over only the active substances and the SP-coded
-plant protection statements of their reference product. Co-formulants and
-GHS hazard labelling (hazard statements, pictograms, signal words) are not
-inherited, as the labelling of the foreign original label applies.
+Parallel imports take over the active substances, safeners and synergists
+and the SP-coded plant protection statements of their reference product,
+plus two uncoded statements on request of the department:
+«Zugelassen für die nichtberufliche Verwendung.» and
+«Darf nicht in die Hände von Kindern gelangen.».
+Co-formulants and GHS hazard labelling (hazard statements, pictograms,
+signal words) are not inherited, as the labelling of the foreign original
+label applies.
 """
 
 import sys
@@ -24,6 +28,12 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 """
 
+# Uncoded statements that parallel imports inherit in addition to SP sentences
+INHERITED_STATEMENTS = """
+    "Zugelassen für die nichtberufliche Verwendung.",
+    "Darf nicht in die Hände von Kindern gelangen."
+"""
+
 # id: (count query, expectation); expectation is an exact int or ">0"
 CHECKS = {
     # Parallel imports: must be gone
@@ -37,19 +47,23 @@ CHECKS = {
           ?p a :ParallelImport ; :ghsLabel ?c .
           ?c a :GHSLabelElement .
         }""", 0),
-    "pi_only_sp_coded_statements": ("""
-        SELECT (COUNT(*) AS ?n) WHERE {
+    "pi_only_sp_or_inherited_statements": (f"""
+        SELECT (COUNT(*) AS ?n) WHERE {{
           ?p a :ParallelImport ; :ghsLabel ?c .
           ?c a :PlantProtectionStatement .
-          OPTIONAL { ?c schema:identifier ?id }
+          OPTIONAL {{ ?c schema:identifier ?id }}
           FILTER(!BOUND(?id) || !REGEX(STR(?id), "^SP", "i"))
-        }""", 0),
-    "pi_I-4822_sp1_spe2": ("""
+          FILTER NOT EXISTS {{
+            ?c schema:name ?name .
+            FILTER(lang(?name) = "de" && STR(?name) IN ({INHERITED_STATEMENTS}))
+          }}
+        }}""", 0),
+    "pi_I-4822_sp1_spe2_children": ("""
         SELECT (COUNT(DISTINCT ?c) AS ?n) WHERE {
           ?p a :ParallelImport ; :federalAdmissionNumber ?nr ; :ghsLabel ?c .
           FILTER(STR(?nr) = "I-4822")
-        }""", 2),
-        
+        }""", 3),
+
     # Parallel imports: must still be there
     "pi_has_active_substances": ("""
         SELECT (COUNT(*) AS ?n) WHERE {
@@ -61,6 +75,14 @@ CHECKS = {
           ?p a :ParallelImport ; :ghsLabel ?c .
           ?c a :PlantProtectionStatement .
         }""", ">0"),
+    "pi_inherits_statements_of_reference": (f"""
+        SELECT (COUNT(*) AS ?n) WHERE {{
+          ?p a :ParallelImport ; :referenceProduct ?ref .
+          ?ref :ghsLabel ?c .
+          ?c schema:name ?name .
+          FILTER(lang(?name) = "de" && STR(?name) IN ({INHERITED_STATEMENTS}))
+          FILTER NOT EXISTS {{ ?p :ghsLabel ?c }}
+        }}""", 0),
 
     # Regular products: unaffected
     "regular_has_ghs_hazard_labelling": ("""
