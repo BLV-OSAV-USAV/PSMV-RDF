@@ -68,7 +68,7 @@ More example queries, including aggregations and queries combining several parts
     owl:priorVersion shape:3.8.0 ;
     owl:versionIRI shape:3.9.0 ;
     owl:versionInfo "3.9.0" ;
-    adms:versionNotes "Version 3.9.0: New substance classes :Safener and :Synergist (subclasses of :Substance, on the same level as :ActiveSubstance). Substances previously typed as active substance (e.g. Cyprosulfamid, Mefenpyr-diethyl, Cloquintocet-mexyl, Isoxadifen-ethyl, Piperonyl butoxide) are now typed as safener or synergist, so counts of active substances change. The assignment is derived from a curated list until the source registry delivers the substance type. Parallel imports may inherit safeners and synergists. German label of :Substance corrected to 'Stoff'. Latest published version: https://blv-osav-usav.github.io/PSMV-RDF/shacl-documentation.html"@en ;
+    adms:versionNotes "Version 3.9.0: New substance classes :Safener and :Synergist (subclasses of :Substance, on the same level as :ActiveSubstance). Substances previously typed as active substance (e.g. Cyprosulfamid, Mefenpyr-diethyl, Cloquintocet-mexyl, Isoxadifen-ethyl, Piperonyl butoxide) are now typed as safener or synergist, so counts of active substances change. The assignment is derived from a curated list until the source registry delivers the substance type. Parallel imports may inherit safeners and synergists. Parallel imports now also inherit the plant protection statements 'Zugelassen für die nichtberufliche Verwendung' and 'Darf nicht in die Hände von Kindern gelangen' from their reference product. German label of :Substance corrected to 'Stoff'. Latest published version: https://blv-osav-usav.github.io/PSMV-RDF/shacl-documentation.html"@en ;
     dcat:distribution [ dcterms:format <https://www.iana.org/assignments/media-types/text/turtle> ;
             dcat:downloadURL <https://raw.githubusercontent.com/BLV-OSAV-USAV/PSMV-RDF/main/rdf/shapes/data_shape.ttl> ] .
 
@@ -432,15 +432,7 @@ shape:Ingredient a sh:NodeShape ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:nodeKind sh:BlankNode ;
-    sh:property [ sh:class :IngredientAdditionalText ;
-            sh:description "Qualifies the ingredient content, e.g. the corresponding copper content. Only present where the registry specifies such a text."@en ;
-            sh:maxCount 1 ;
-            sh:minCount 0 ;
-            sh:name "Zusatztext"@de,
-                "Additional text"@en ;
-            sh:order 3 ;
-            sh:path :additionalText ],
-        [ sh:class :Substance ;
+    sh:property [ sh:class :Substance ;
             sh:description "The substance that makes up this part of the formulation. Its substance type (active substance, safener, synergist or co-formulant) is given by the class of the substance."@en ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
@@ -458,7 +450,15 @@ shape:Ingredient a sh:NodeShape ;
             sh:path :share ;
             sh:property [ sh:in ( unit:PERCENT unit:GM-PER-L ) ;
                     sh:message "The unit of an ingredient share must be either percent or g/L."@en ;
-                    sh:path schema:unitCode ] ] ;
+                    sh:path schema:unitCode ] ],
+        [ sh:class :IngredientAdditionalText ;
+            sh:description "Qualifies the ingredient content, e.g. the corresponding copper content. Only present where the registry specifies such a text."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:name "Zusatztext"@de,
+                "Additional text"@en ;
+            sh:order 3 ;
+            sh:path :additionalText ] ;
     sh:targetClass :Ingredient .
 
 shape:IngredientAdditionalText a sh:NodeShape ;
@@ -568,14 +568,16 @@ shape:ParallelImport a sh:NodeShape ;
             sh:order 3 ;
             sh:path :packageInsertNumber ],
         [ sh:class :PlantProtectionStatement ;
-            sh:description "A parallel import carries only the SP sentences of its reference product. Hazard statements, pictograms, signal words and uncoded label statements are not inherited, as the classification and labelling of the foreign original label applies."@en ;
-            sh:message "A parallel import may only carry SP sentences of its reference product."@en ;
+            sh:description "A parallel import carries only the SP sentences of its reference product, plus the statements 'Zugelassen für die nichtberufliche Verwendung' and 'Darf nicht in die Hände von Kindern gelangen' if the reference product has them. Hazard statements, pictograms, signal words and other label statements are not inherited, as the classification and labelling of the foreign original label applies."@en ;
+            sh:message "A parallel import may only carry SP sentences and the statements on non-professional use and keeping out of reach of children of its reference product."@en ;
             sh:name "Übernommene PSM-Sätze"@de,
                 "Inherited plant protection statements"@en ;
-            sh:node [ sh:property [ sh:flags "i" ;
-                            sh:minCount 1 ;
-                            sh:path schema:identifier ;
-                            sh:pattern "^SP" ] ] ;
+            sh:or ( [ sh:property [ sh:flags "i" ;
+                                sh:minCount 1 ;
+                                sh:path schema:identifier ;
+                                sh:pattern "^SP" ] ] [ sh:property [ sh:hasValue "Zugelassen für die nichtberufliche Verwendung."@de ;
+                                sh:path schema:name ] ] [ sh:property [ sh:hasValue "Darf nicht in die Hände von Kindern gelangen."@de ;
+                                sh:path schema:name ] ] ) ;
             sh:order 6 ;
             sh:path :ghsLabel ],
         [ sh:description "A parallel import lists only the active substances, safeners and synergists of its reference product. Co-formulants to be declared are not inherited. Adjuvants without declared substances carry the unspecified substance placeholder."@en ;
@@ -663,12 +665,6 @@ shape:PostalAddress a sh:NodeShape ;
                         sh:path schema:postOfficeBoxNumber ] ] ) ;
     sh:order 6 ;
     sh:property [ sh:datatype xsd:string ;
-            sh:description "The street address. Either this or a post office box number is required."@en ;
-            sh:maxCount 1 ;
-            sh:name "Street address"@en ;
-            sh:order 1 ;
-            sh:path schema:streetAddress ],
-        [ sh:datatype xsd:string ;
             sh:description "The post office box number for post office box addresses. Either this or a street address is required."@en ;
             sh:maxCount 1 ;
             sh:name "Post office box number"@en ;
@@ -692,7 +688,13 @@ shape:PostalAddress a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:order 5 ;
             sh:path schema:addressCountry ;
-            sh:pattern "^https://ld\\.admin\\.ch/country/[A-Z]{3}$" ] ;
+            sh:pattern "^https://ld\\.admin\\.ch/country/[A-Z]{3}$" ],
+        [ sh:datatype xsd:string ;
+            sh:description "The street address. Either this or a post office box number is required."@en ;
+            sh:maxCount 1 ;
+            sh:name "Street address"@en ;
+            sh:order 1 ;
+            sh:path schema:streetAddress ] ;
     sh:targetClass schema:PostalAddress .
 
 shape:PrecautionaryStatement a sh:NodeShape ;
