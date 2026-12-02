@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.24](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.23...psmv-rdf-v0.4.24) (2026-12-02)
+
+
+### Features
+
+* add Safener and Synergist substance classes ([64f54fc](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/64f54fc37dcdad7c0214bf2417f7d9653dcc8bcf))
+* add Safener and Synergist substance classes ([4ec52f0](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/4ec52f0bcefdc72197b2e2030ea61b48c27e4550))
+
 ## [0.4.23](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.22...psmv-rdf-v0.4.23) (2026-11-27)
 
 
