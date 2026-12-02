@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.26](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.25...psmv-rdf-v0.4.26) (2026-12-02)
+
+
+### Bug Fixes
+
+* restore ParallelImport subclass axiom in core ([125d540](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/125d54001a27c7c8f1b764edb63e66c436b1936c))
+
 ## [0.4.25](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.24...psmv-rdf-v0.4.25) (2026-12-02)
 
 
