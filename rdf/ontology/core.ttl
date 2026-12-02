@@ -225,7 +225,7 @@ schema:PostalAddress a owl:Class ;
         "Les titulaires d'une autorisation de mise sur le marché peuvent accorder à d'autres entreprises une autorisation de vendre un produit. Celle-ci est évaluée et approuvée par l'autorité d'homologation. Le produit initialement homologué est appelé produit de référence. Toutes les informations figurant dans le répertoire des produits phytosanitaires pour les autorisations de vente, à l'exception du nom du produit, des numéros d'autorisation et des titulaires de l'autorisation, sont reprises du produit de référence. Dans le cas des autorisations de vente, certaines utilisations du produit de référence peuvent être retirées (c.-à-d. que toutes les utilisations du produit de référence ne sont pas nécessairement valables pour l'autorisation de vente)."@fr,
         "I titolari di un'autorizzazione all'immissione in commercio possono concedere ad altre imprese l'autorizzazione a vendere un prodotto. Tale autorizzazione viene valutata e approvata dall'autorità competente. Il prodotto originariamente autorizzato è definito prodotto di riferimento. Tutte le informazioni contenute nell'elenco dei prodotti fitosanitari per le autorizzazioni di vendita, ad eccezione del nome del prodotto, dei numeri di autorizzazione e dei titolari dell'autorizzazione, sono riprese dal prodotto di riferimento. Nel caso delle autorizzazioni di vendita, singoli impieghi del prodotto di riferimento possono essere revocati (vale a dire che non tutti gli impieghi del prodotto di riferimento sono necessariamente validi per l'autorizzazione di vendita)."@it .
 
-::ParallelImport a owl:Class ;
+:ParallelImport a owl:Class ;
     rdfs:subClassOf :Product ;
     schema:name
         "Parallel import"@en,
