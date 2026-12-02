@@ -36,6 +36,42 @@ rdf_mappings = load_rdf_mappings(namespaces, namespace_map=namespace_config)
 COUNTRY_MAPPING = rdf_mappings["country_mapping"]
 TYPE_MAPPING = rdf_mappings["type_mapping"]
 
+# Substance types not delivered by the source export (yet).
+# The PSM-Verzeichnis lists these as "Safener" / "Synergist", but the dump
+# stores them as active substances. Matched on lower-cased DE/EN names,
+# parenthetical suffixes removed (e.g. "Cloquintocet (free acid)").
+# Remove once the source delivers the Stofftyp per ingredient.
+SAFENER_NAMES = {
+    "cloquintocet", "cloquintocet acid", "cloquintocet-mexyl",
+    "cyprosulfamid", "cyprosulfamide",
+    "isoxadifen-ethyl",
+    "mefenpyr-diethyl",
+    "benoxacor", "furilazole", "furilazol", "fenchlorazole", "fenchlorazol",
+}
+SYNERGIST_NAMES = {
+    "piperonyl butoxid", "piperonyl butoxide", "piperonylbutoxid",
+}
+
+
+def substance_class(row) -> URIRef:
+    """Return the substance subclass for a deduplicated substance row."""
+    names = set()
+    for col in ("DE", "EN"):
+        value = row.get(col)
+        if pd.notna(value):
+            name = str(value).strip().lower()
+            names.add(name)
+            names.add(name.split(" (")[0])
+
+    if names & SAFENER_NAMES:
+        return BASE.Safener
+    if names & SYNERGIST_NAMES:
+        return BASE.Synergist
+    if pd.notna(row.get("active_substance_id")):
+        return BASE.ActiveSubstance
+    return BASE.CoFormulant
+
+
 def add_unspecified_adjuvant(graph: Graph) -> URIRef:
     """Placeholder substance for adjuvants without declared ingredients."""
     uri = SUBSTANCE[UNSPECIFIED_ADJUVANT_ID]
@@ -108,6 +144,8 @@ def substance_ttl(
                     .drop_duplicates(subset=["nk_codetable_substance_id"])
                     .reset_index(drop=True))
 
+    typed_by_name = []
+
     # Create substance triples
     for i, row in substance_df.iterrows():
         substance_uri = None
@@ -122,24 +160,30 @@ def substance_ttl(
             nk_codetable_substance_id = str(row.get("nk_codetable_substance_id")).strip().lower()
             substance_uri = SUBSTANCE[nk_codetable_substance_id]
 
-            # Every substance is a :Substance; role is derived from the code table:
+            # Every substance is a :Substance; the subclass gives the substance type:
+            # safener / synergist   -> curated name list (source does not deliver it yet)
             # active substance table -> :ActiveSubstance
             # co-formulant table or legacy entry -> :CoFormulant
             # (co-formulants are shown as "Beistoff, zusätzlich zu deklarieren" in the PSM-Verzeichnis)
             graph.add((substance_uri, RDF.type, BASE.Substance))
-            if pd.notna(row.get("active_substance_id")):
-                graph.add((substance_uri, RDF.type, BASE.ActiveSubstance))
-            else:
-                graph.add((substance_uri, RDF.type, BASE.CoFormulant))
+            substance_type = substance_class(row)
+            graph.add((substance_uri, RDF.type, substance_type))
+
+            if substance_type in (BASE.Safener, BASE.Synergist):
+                type_name = substance_type.split("/")[-1]
+                typed_by_name.append((row.get("DE"), type_name))
+                if pd.isna(row.get("active_substance_id")):
+                    print(f"[!] {row.get('DE')} matched as {type_name} "
+                          f"but is not in the active substance table")
                 
             # IUPAC name
             if pd.notna(row.get("IUPAC_name")):
                 graph.add((substance_uri, BASE.iupacName, Literal(str(row.get("IUPAC_name")).strip())))
 
-             # Add language-tagged Names
+            # Add language-tagged Names
             add_lang_labels(graph, substance_uri, SCHEMA.name, row)
 
-            # ChEBI identities  START HERE AGAIN
+            # ChEBI identities
             if pd.notna(row.get("hasChebiIdentity")):
                 for chebi_id in str(row["hasChebiIdentity"]).split("|"):
                     chebi_id = chebi_id.strip().removeprefix("CHEBI:")
@@ -171,13 +215,15 @@ def substance_ttl(
                         else:
                             graph.add((substance_uri, RDFS.seeAlso, URIRef(taxon)))
 
-      
-
         except Exception as error:
             print(
                 f"Substance row {i} "
                 f"({substance_uri or 'unknown'}): {error}"
             )
+
+    if typed_by_name:
+        print(f"[i] {len(typed_by_name)} substances typed by name list: "
+              f"{sorted(typed_by_name)}")
 
     add_unspecified_adjuvant(graph)
     
