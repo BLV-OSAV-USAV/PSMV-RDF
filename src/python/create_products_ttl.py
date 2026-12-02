@@ -79,12 +79,13 @@ def products_ttl(
         WHERE text_key = 'IngredientAdditionalText'
     """).df()
     ghs_df = con.execute("""
-        SELECT g.product_ref_or_id, g.code_id, c.text_key, c.code_value
+        SELECT g.product_ref_or_id, g.code_id, c.text_key, c.code_value, c.name_de
         FROM ProductGHS g
         LEFT JOIN (
             SELECT LOWER(TRIM(code_id)) AS code_id,
                 MAX(text_key)   AS text_key,
-                MAX(code_value) AS code_value
+                MAX(code_value) AS code_value,
+                MAX(value) FILTER (WHERE language = 'de') AS name_de
             FROM Code
             GROUP BY 1
         ) c ON LOWER(TRIM(g.code_id)) = c.code_id
@@ -108,17 +109,30 @@ def products_ttl(
             ghs_dict[pid] = set()
         ghs_dict[pid].add(cid)
     
-    # Parallel imports inherit only SP sentences (CodeS with an SP code: SP, SPe, SPo, SPr).
-    # CodeS also holds uncoded/KP sentences (e.g. "Darf nicht in die Hände von Kindern gelangen"),
-    # which the PSM directory does not show for PIs (checked against I-4822).
+    # Parallel imports inherit from the reference product:
+    # - SP sentences (CodeS with an SP code: SP, SPe, SPo, SPr)
+    # - two uncoded CodeS sentences, on request of the department (2026-12):
+    #   «Zugelassen für die nichtberufliche Verwendung.»
+    #   «Darf nicht in die Hände von Kindern gelangen.»
+    # All other CodeS entries (uncoded or KP) are not inherited.
+    INHERITED_UNCODED_CODE_IDS = {
+        "15e2ee44-7c20-4b3d-8150-012bbd4d9370",  # Zugelassen für die nichtberufliche Verwendung.
+        "2fef4640-8849-47dd-a0e3-2943929c2d09",  # Darf nicht in die Hände von Kindern gelangen.
+    }
+
     is_sp = (
         (ghs_df["text_key"] == "CodeS")
         & ghs_df["code_value"].fillna("").str.strip().str.upper().str.startswith("SP")
     )
-    pi_inheritable_ghs = set(
-    ghs_df.loc[is_sp, "code_id"]   
-    .astype(str).str.strip().str.lower()
+    pi_inheritable_ghs = (
+        set(ghs_df.loc[is_sp, "code_id"].astype(str).str.strip().str.lower())
+        | INHERITED_UNCODED_CODE_IDS
     )
+
+    known_ids = set(ghs_df["code_id"].astype(str).str.strip().str.lower())
+    missing = INHERITED_UNCODED_CODE_IDS - known_ids
+    if missing:
+        print(f"[!] Inherited PI statement code ids not found in source (ids changed?): {sorted(missing)}")
 
     # Pre-process Formulation mappings for O(1) lookup
     formulation_dict = {}
