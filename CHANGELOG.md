@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.25](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.24...psmv-rdf-v0.4.25) (2026-12-02)
+
+
+### Features
+
+* inherit two uncoded PSM-Sätze for parallel imports. Previously … ([7b00239](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/7b00239653d0b2aa14c33bbf9adc241c487c8555))
+* inherit two uncoded PSM-Sätze for parallel imports. Previously no uncoded CodeS statements were inherited. ([770b5e7](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/770b5e746d1d17f9efcd5154f724f081629dad36))
+
 ## [0.4.24](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.23...psmv-rdf-v0.4.24) (2026-12-02)
 
 
