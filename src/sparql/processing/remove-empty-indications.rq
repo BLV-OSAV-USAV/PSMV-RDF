@@ -1,4 +1,10 @@
 PREFIX : <https://agriculture.ld.admin.ch/plant-protection/>
+PREFIX schema: <http://schema.org/>
+
+# Remove indications without application area, then everything that was
+# only reachable through them. Operations run in order.
+
+# 1. Indications without application area, with all links to and from them
 DELETE {
   ?s ?p1 ?i .
   ?i ?p2 ?o .
@@ -8,4 +14,28 @@ WHERE {
   FILTER NOT EXISTS { ?i :applicationArea ?a }
   OPTIONAL { ?s ?p1 ?i }
   OPTIONAL { ?i ?p2 ?o }
+} ;
+
+# 2. Orphaned QuantitativeValue blank nodes (dosage, expenditure, waiting period)
+DELETE { ?q ?p ?o }
+WHERE {
+  ?q a schema:QuantitativeValue ; ?p ?o .
+  FILTER(isBlank(?q))
+  FILTER NOT EXISTS { ?x ?y ?q }
+} ;
+
+# 3. Code nodes no longer referenced by any indication
+DELETE { ?c ?p ?o }
+WHERE {
+  VALUES ?type { :ApplicationComment :Obligation :CropWithAdditionalText :PestWithAdditionalText }
+  ?c a ?type ; ?p ?o .
+  FILTER NOT EXISTS { ?x ?y ?c }
+} ;
+
+# 4. Nodes only referenced by the nodes removed in steps 2 and 3
+DELETE { ?c ?p ?o }
+WHERE {
+  VALUES ?type { :CropAdditionalText :PestAdditionalText :Measure }
+  ?c a ?type ; ?p ?o .
+  FILTER NOT EXISTS { ?x ?y ?c }
 }
