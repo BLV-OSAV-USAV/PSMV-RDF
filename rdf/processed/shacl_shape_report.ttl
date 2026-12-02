@@ -1,358 +1,358 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
-_:b0 sh:result _:b1 , _:b2 , _:b3 , _:b4 , _:b5 , _:b6 , _:b7 , _:b8 , _:b9 , _:b10 , _:b11 , _:b12 , _:b13 , _:b14 , _:b15 , _:b16 , _:b17 , _:b18 , _:b19 , _:b20 , _:b21 , _:b22 , _:b23 , _:b24 , _:b25 , _:b26 , _:b27 , _:b28 , _:b29 , _:b30 , _:b31 , _:b32 , _:b33 , _:b34 , _:b35 , _:b36 , _:b37 , _:b38 , _:b39 , _:b40 , _:b41 , _:b42 , _:b43 , _:b44 ;
-	a sh:ValidationReport ;
+_:b0 a sh:ValidationReport ;
+	sh:result _:b1 , _:b2 , _:b3 , _:b4 , _:b5 , _:b6 , _:b7 , _:b8 , _:b9 , _:b10 , _:b11 , _:b12 , _:b13 , _:b14 , _:b15 , _:b16 , _:b17 , _:b18 , _:b19 , _:b20 , _:b21 , _:b22 , _:b23 , _:b24 , _:b25 , _:b26 , _:b27 , _:b28 , _:b29 , _:b30 , _:b31 , _:b32 , _:b33 , _:b34 , _:b35 , _:b36 , _:b37 , _:b38 , _:b39 , _:b40 , _:b41 , _:b42 , _:b43 , _:b44 ;
 	sh:conforms false .
-_:b1 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(2) not satisfied" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+_:b1 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/d6bb8c2e-9500-4e67-afec-0ec1090c4ace> ;
 	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(2) not satisfied" .
+_:b2 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/9b7b8d57-e888-4374-94b1-9feb2b81bbb3> ;
-	sh:resultPath <http://schema.org/name> .
-_:b2 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/code/9b7b8d57-e888-4374-94b1-9feb2b81bbb3>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/d6bb8c2e-9500-4e67-afec-0ec1090c4ace> ;
 	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/code/d6bb8c2e-9500-4e67-afec-0ec1090c4ace>" .
+_:b3 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/9b7b8d57-e888-4374-94b1-9feb2b81bbb3> ;
-	sh:resultPath <http://schema.org/name> .
-_:b3 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/code/e504b70e-bee2-4c40-a948-fab9124e1962>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/18fe6955-c646-4a7b-8971-d3fd424a93ab> ;
+	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(2) not satisfied" .
+_:b4 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/18fe6955-c646-4a7b-8971-d3fd424a93ab> ;
 	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/code/18fe6955-c646-4a7b-8971-d3fd424a93ab>" .
+_:b5 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
 	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/e504b70e-bee2-4c40-a948-fab9124e1962> ;
-	sh:resultPath <http://schema.org/name> .
-_:b4 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(2) not satisfied" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
-	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/18fe6955-c646-4a7b-8971-d3fd424a93ab> ;
-	sh:resultPath <http://schema.org/name> .
-_:b5 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/code/18fe6955-c646-4a7b-8971-d3fd424a93ab>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
 	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/code/e504b70e-bee2-4c40-a948-fab9124e1962>" .
+_:b6 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/18fe6955-c646-4a7b-8971-d3fd424a93ab> ;
-	sh:resultPath <http://schema.org/name> .
-_:b6 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(2) not satisfied" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/9b7b8d57-e888-4374-94b1-9feb2b81bbb3> ;
 	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(2) not satisfied" .
+_:b7 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/d6bb8c2e-9500-4e67-afec-0ec1090c4ace> ;
-	sh:resultPath <http://schema.org/name> .
-_:b7 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/code/d6bb8c2e-9500-4e67-afec-0ec1090c4ace>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/9b7b8d57-e888-4374-94b1-9feb2b81bbb3> ;
 	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/code/9b7b8d57-e888-4374-94b1-9feb2b81bbb3>" .
+_:b8 sh:sourceShape _:b45 ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/d6bb8c2e-9500-4e67-afec-0ec1090c4ace> ;
-	sh:resultPath <http://schema.org/name> .
-_:b8 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(1) not satisfied" ;
-	sh:sourceShape _:b45 ;
-	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/54cfb3c1-e4bc-4e59-9a7d-3a46d4d3d360> ;
-	sh:resultPath <http://schema.org/image> .
-_:b9 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(1) not satisfied" ;
-	sh:sourceShape _:b45 ;
-	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/7db4f6bc-8ccd-4d50-97be-9cf716e32827> ;
-	sh:resultPath <http://schema.org/image> .
-_:b10 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(1) not satisfied" ;
-	sh:sourceShape _:b45 ;
-	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/b538a5a8-a2e7-45b9-8d0f-0b6e7e3bf053> ;
-	sh:resultPath <http://schema.org/image> .
-_:b11 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(1) not satisfied" ;
-	sh:sourceShape _:b45 ;
-	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/365e11ea-828d-43f3-93dc-f99e816a4092> ;
-	sh:resultPath <http://schema.org/image> .
-_:b12 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(1) not satisfied" ;
-	sh:sourceShape _:b45 ;
-	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/ee50eefb-471a-4175-9676-8f5582e87bf1> ;
-	sh:resultPath <http://schema.org/image> .
-_:b13 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(1) not satisfied" ;
-	sh:sourceShape _:b45 ;
-	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/e0948f5d-1838-461e-81de-a1d5d927c143> ;
-	sh:resultPath <http://schema.org/image> .
-_:b14 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(1) not satisfied" ;
-	sh:sourceShape _:b45 ;
-	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/165aaa1a-0c69-4230-9119-be53811b329c> ;
-	sh:resultPath <http://schema.org/image> .
-_:b15 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(1) not satisfied" ;
-	sh:sourceShape _:b45 ;
-	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
-	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/image> ;
 	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/1acacce6-e914-4f44-a528-9a46d04603ce> ;
-	sh:resultPath <http://schema.org/image> .
-_:b16 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(2) not satisfied" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
 	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(1) not satisfied" .
+_:b9 sh:sourceShape _:b45 ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/aee7ae60-5e6e-4607-9daa-2a0d311705ff> ;
-	sh:resultPath <http://schema.org/name> .
-_:b17 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/aee7ae60-5e6e-4607-9daa-2a0d311705ff>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
-	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/aee7ae60-5e6e-4607-9daa-2a0d311705ff> ;
-	sh:resultPath <http://schema.org/name> .
-_:b18 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(2) not satisfied" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultPath <http://schema.org/image> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/b538a5a8-a2e7-45b9-8d0f-0b6e7e3bf053> ;
 	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(1) not satisfied" .
+_:b10 sh:sourceShape _:b45 ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/13a4e9c0-80c7-4c55-b2c1-90a507af2f29> ;
-	sh:resultPath <http://schema.org/name> .
-_:b19 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/13a4e9c0-80c7-4c55-b2c1-90a507af2f29>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
-	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/13a4e9c0-80c7-4c55-b2c1-90a507af2f29> ;
-	sh:resultPath <http://schema.org/name> .
-_:b20 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(2) not satisfied" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultPath <http://schema.org/image> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/365e11ea-828d-43f3-93dc-f99e816a4092> ;
 	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(1) not satisfied" .
+_:b11 sh:sourceShape _:b45 ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/77811502-6758-4cd5-a0a6-c4e890299055> ;
-	sh:resultPath <http://schema.org/name> .
-_:b21 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/77811502-6758-4cd5-a0a6-c4e890299055>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
-	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/77811502-6758-4cd5-a0a6-c4e890299055> ;
-	sh:resultPath <http://schema.org/name> .
-_:b22 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(2) not satisfied" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultPath <http://schema.org/image> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/165aaa1a-0c69-4230-9119-be53811b329c> ;
 	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(1) not satisfied" .
+_:b12 sh:sourceShape _:b45 ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/image> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/7db4f6bc-8ccd-4d50-97be-9cf716e32827> ;
+	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(1) not satisfied" .
+_:b13 sh:sourceShape _:b45 ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/image> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/ee50eefb-471a-4175-9676-8f5582e87bf1> ;
+	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(1) not satisfied" .
+_:b14 sh:sourceShape _:b45 ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/image> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/54cfb3c1-e4bc-4e59-9a7d-3a46d4d3d360> ;
+	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(1) not satisfied" .
+_:b15 sh:sourceShape _:b45 ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/image> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/e0948f5d-1838-461e-81de-a1d5d927c143> ;
+	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(1) not satisfied" .
+_:b16 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
 	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/44c21daa-a016-4557-a265-ae02bfcb9c5a> ;
-	sh:resultPath <http://schema.org/name> .
-_:b23 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/44c21daa-a016-4557-a265-ae02bfcb9c5a>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
-	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(2) not satisfied" .
+_:b17 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
 	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/44c21daa-a016-4557-a265-ae02bfcb9c5a> ;
-	sh:resultPath <http://schema.org/name> .
-_:b24 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(2) not satisfied" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
-	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/pest/c0a8bb35-a064-4f80-b835-da0679fd066c> ;
-	sh:resultPath <http://schema.org/name> .
-_:b25 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/pest/c0a8bb35-a064-4f80-b835-da0679fd066c>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
 	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/44c21daa-a016-4557-a265-ae02bfcb9c5a>" .
+_:b18 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/pest/c0a8bb35-a064-4f80-b835-da0679fd066c> ;
-	sh:resultPath <http://schema.org/name> .
-_:b26 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(2) not satisfied" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/aee7ae60-5e6e-4607-9daa-2a0d311705ff> ;
 	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(2) not satisfied" .
+_:b19 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/pest/bfa5f7eb-3190-4efa-865a-6b94b8df4b8d> ;
-	sh:resultPath <http://schema.org/name> .
-_:b27 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/pest/bfa5f7eb-3190-4efa-865a-6b94b8df4b8d>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/aee7ae60-5e6e-4607-9daa-2a0d311705ff> ;
 	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/aee7ae60-5e6e-4607-9daa-2a0d311705ff>" .
+_:b20 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/77811502-6758-4cd5-a0a6-c4e890299055> ;
+	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(2) not satisfied" .
+_:b21 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/77811502-6758-4cd5-a0a6-c4e890299055> ;
+	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/77811502-6758-4cd5-a0a6-c4e890299055>" .
+_:b22 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/13a4e9c0-80c7-4c55-b2c1-90a507af2f29> ;
+	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(2) not satisfied" .
+_:b23 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/13a4e9c0-80c7-4c55-b2c1-90a507af2f29> ;
+	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/ingredientaddtext/13a4e9c0-80c7-4c55-b2c1-90a507af2f29>" .
+_:b24 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
 	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/pest/bfa5f7eb-3190-4efa-865a-6b94b8df4b8d> ;
-	sh:resultPath <http://schema.org/name> .
-_:b28 sh:resultSeverity sh:Warning ;
-	sh:resultMessage "Pattern(^(SP[eor]?|KP) [0-9]+$) not satisfied" , "Phrase code does not follow the usual format (e.g. 'SPe 2'). Possibly a typo in the source."@en ;
-	sh:sourceShape _:b46 ;
-	sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(2) not satisfied" .
+_:b25 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/5b1bb1ae-9deb-438b-b3f3-c185bfa8d26d> ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/pest/bfa5f7eb-3190-4efa-865a-6b94b8df4b8d> ;
+	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/pest/bfa5f7eb-3190-4efa-865a-6b94b8df4b8d>" .
+_:b26 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/pest/c0a8bb35-a064-4f80-b835-da0679fd066c> ;
+	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(2) not satisfied" .
+_:b27 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/pest/c0a8bb35-a064-4f80-b835-da0679fd066c> ;
+	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/pest/c0a8bb35-a064-4f80-b835-da0679fd066c>" .
+_:b28 sh:sourceShape _:b46 ;
+	sh:resultSeverity sh:Warning ;
+	a sh:ValidationResult ;
 	sh:resultPath <http://schema.org/identifier> ;
-	sh:value "Spe 1" .
-_:b29 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "OR not satisfied" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/PostalAddress> ;
+	sh:value "Spe 1" ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/code/5b1bb1ae-9deb-438b-b3f3-c185bfa8d26d> ;
+	sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+	sh:resultMessage "Pattern(^(SP[eor]?|KP) [0-9]+$) not satisfied" , "Phrase code does not follow the usual format (e.g. 'SPe 2'). Possibly a typo in the source."@en .
+_:b29 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/PostalAddress> ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:value _:b47 ;
+	sh:detail _:b48 , _:b49 ;
+	sh:focusNode _:b47 ;
 	sh:sourceConstraintComponent sh:OrConstraintComponent ;
+	sh:resultMessage "OR not satisfied" .
+_:b48 sh:sourceShape _:b50 ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:detail _:b47 , _:b48 ;
-	sh:focusNode _:b49 ;
-	sh:value _:b49 .
-_:b47 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(1) not satisfied" ;
-	sh:sourceShape _:b50 ;
+	sh:resultPath <http://schema.org/streetAddress> ;
+	sh:focusNode _:b47 ;
 	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(1) not satisfied" .
+_:b49 sh:sourceShape _:b51 ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode _:b49 ;
-	sh:resultPath <http://schema.org/streetAddress> .
-_:b48 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(1) not satisfied" ;
-	sh:sourceShape _:b51 ;
+	sh:resultPath <http://schema.org/postOfficeBoxNumber> ;
+	sh:focusNode _:b47 ;
 	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(1) not satisfied" .
+_:b30 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/PostalAddress> ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode _:b49 ;
-	sh:resultPath <http://schema.org/postOfficeBoxNumber> .
-_:b30 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "OR not satisfied" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/PostalAddress> ;
+	sh:value _:b52 ;
+	sh:detail _:b53 , _:b54 ;
+	sh:focusNode _:b52 ;
 	sh:sourceConstraintComponent sh:OrConstraintComponent ;
+	sh:resultMessage "OR not satisfied" .
+_:b53 sh:sourceShape _:b50 ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:detail _:b52 , _:b53 ;
-	sh:focusNode _:b54 ;
-	sh:value _:b54 .
-_:b52 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(1) not satisfied" ;
-	sh:sourceShape _:b50 ;
+	sh:resultPath <http://schema.org/streetAddress> ;
+	sh:focusNode _:b52 ;
 	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(1) not satisfied" .
+_:b54 sh:sourceShape _:b51 ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode _:b54 ;
-	sh:resultPath <http://schema.org/streetAddress> .
-_:b53 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(1) not satisfied" ;
-	sh:sourceShape _:b51 ;
+	sh:resultPath <http://schema.org/postOfficeBoxNumber> ;
+	sh:focusNode _:b52 ;
 	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(1) not satisfied" .
+_:b31 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/PostalAddress> ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode _:b54 ;
-	sh:resultPath <http://schema.org/postOfficeBoxNumber> .
-_:b31 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "OR not satisfied" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/PostalAddress> ;
+	sh:value _:b55 ;
+	sh:detail _:b56 , _:b57 ;
+	sh:focusNode _:b55 ;
 	sh:sourceConstraintComponent sh:OrConstraintComponent ;
+	sh:resultMessage "OR not satisfied" .
+_:b56 sh:sourceShape _:b50 ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:detail _:b55 , _:b56 ;
-	sh:focusNode _:b57 ;
-	sh:value _:b57 .
-_:b55 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(1) not satisfied" ;
-	sh:sourceShape _:b50 ;
+	sh:resultPath <http://schema.org/streetAddress> ;
+	sh:focusNode _:b55 ;
 	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(1) not satisfied" .
+_:b57 sh:sourceShape _:b51 ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode _:b57 ;
-	sh:resultPath <http://schema.org/streetAddress> .
-_:b56 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(1) not satisfied" ;
-	sh:sourceShape _:b51 ;
+	sh:resultPath <http://schema.org/postOfficeBoxNumber> ;
+	sh:focusNode _:b55 ;
 	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(1) not satisfied" .
+_:b32 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode _:b57 ;
-	sh:resultPath <http://schema.org/postOfficeBoxNumber> .
-_:b32 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/df02e1be-72ed-493e-9480-940bfea54a8f>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
-	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/df02e1be-72ed-493e-9480-940bfea54a8f> ;
-	sh:resultPath <http://schema.org/name> .
-_:b33 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/770d088d-14a6-4f93-a4e3-d509374561ac>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
-	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/770d088d-14a6-4f93-a4e3-d509374561ac> ;
-	sh:resultPath <http://schema.org/name> .
-_:b34 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(2) not satisfied" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
-	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/9a97a003-2ccc-449a-bcb7-97ab30ce8db4> ;
-	sh:resultPath <http://schema.org/name> .
-_:b35 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/9a97a003-2ccc-449a-bcb7-97ab30ce8db4>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
-	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/9a97a003-2ccc-449a-bcb7-97ab30ce8db4> ;
-	sh:resultPath <http://schema.org/name> .
-_:b36 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/7a8c53b9-1c71-4926-b9d4-184b1f86922b>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
-	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
-	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
 	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/7a8c53b9-1c71-4926-b9d4-184b1f86922b> ;
-	sh:resultPath <http://schema.org/name> .
-_:b37 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/2f2bb896-cc0b-4c22-99bf-67943cd35ed1>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
 	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/7a8c53b9-1c71-4926-b9d4-184b1f86922b>" .
+_:b33 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/2f2bb896-cc0b-4c22-99bf-67943cd35ed1> ;
-	sh:resultPath <http://schema.org/name> .
-_:b38 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "MinCount(2) not satisfied" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
-	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/ec3c7b55-00b8-4f82-8ac4-1e6347b667be> ;
-	sh:resultPath <http://schema.org/name> .
-_:b39 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/ec3c7b55-00b8-4f82-8ac4-1e6347b667be>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/770d088d-14a6-4f93-a4e3-d509374561ac> ;
 	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/770d088d-14a6-4f93-a4e3-d509374561ac>" .
+_:b34 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/ec3c7b55-00b8-4f82-8ac4-1e6347b667be> ;
-	sh:resultPath <http://schema.org/name> .
-_:b40 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/a6be5f34-7963-4282-8985-7e7a2c1490e9>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
-	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/a6be5f34-7963-4282-8985-7e7a2c1490e9> ;
-	sh:resultPath <http://schema.org/name> .
-_:b41 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/2e1a911e-0bd7-40a8-a3f1-9b8d1d78d945>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
-	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
-	a sh:ValidationResult ;
-	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/2e1a911e-0bd7-40a8-a3f1-9b8d1d78d945> ;
-	sh:resultPath <http://schema.org/name> .
-_:b42 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/4f2b376c-2cc8-42ea-a1e7-ccbfff8f2b40>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
-	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
-	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
 	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/4f2b376c-2cc8-42ea-a1e7-ccbfff8f2b40> ;
-	sh:resultPath <http://schema.org/name> .
-_:b43 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/c1474dfb-76ee-48a0-a35f-414020614990>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
 	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/4f2b376c-2cc8-42ea-a1e7-ccbfff8f2b40>" .
+_:b35 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/ec3c7b55-00b8-4f82-8ac4-1e6347b667be> ;
+	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(2) not satisfied" .
+_:b36 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/ec3c7b55-00b8-4f82-8ac4-1e6347b667be> ;
+	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/ec3c7b55-00b8-4f82-8ac4-1e6347b667be>" .
+_:b37 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/2e1a911e-0bd7-40a8-a3f1-9b8d1d78d945> ;
+	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/2e1a911e-0bd7-40a8-a3f1-9b8d1d78d945>" .
+_:b38 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
 	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/c1474dfb-76ee-48a0-a35f-414020614990> ;
-	sh:resultPath <http://schema.org/name> .
-_:b44 sh:resultSeverity sh:Violation ;
-	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/42d93818-a3dd-4042-9fc7-000dcd63487b>" ;
-	sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
 	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/c1474dfb-76ee-48a0-a35f-414020614990>" .
+_:b39 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
 	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/a6be5f34-7963-4282-8985-7e7a2c1490e9> ;
+	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/a6be5f34-7963-4282-8985-7e7a2c1490e9>" .
+_:b40 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/df02e1be-72ed-493e-9480-940bfea54a8f> ;
+	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/df02e1be-72ed-493e-9480-940bfea54a8f>" .
+_:b41 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
 	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/42d93818-a3dd-4042-9fc7-000dcd63487b> ;
-	sh:resultPath <http://schema.org/name> .
+	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/42d93818-a3dd-4042-9fc7-000dcd63487b>" .
+_:b42 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/9a97a003-2ccc-449a-bcb7-97ab30ce8db4> ;
+	sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+	sh:resultMessage "MinCount(2) not satisfied" .
+_:b43 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/9a97a003-2ccc-449a-bcb7-97ab30ce8db4> ;
+	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/9a97a003-2ccc-449a-bcb7-97ab30ce8db4>" .
+_:b44 sh:sourceShape <https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName> ;
+	sh:resultSeverity sh:Violation ;
+	a sh:ValidationResult ;
+	sh:resultPath <http://schema.org/name> ;
+	sh:focusNode <https://agriculture.ld.admin.ch/plant-protection/substance/2f2bb896-cc0b-4c22-99bf-67943cd35ed1> ;
+	sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+	sh:resultMessage "QualifiedValueShape: only 1 nodes conform to shape https://agriculture.ld.admin.ch/plant-protection/shape/multiLanguageName, which is less than minCount: 2. Focus node: <https://agriculture.ld.admin.ch/plant-protection/substance/2f2bb896-cc0b-4c22-99bf-67943cd35ed1>" .
