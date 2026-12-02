@@ -33,15 +33,15 @@
 # ==============================================================================
 
 shape: a owl:Ontology ;
-    dcterms:creator "Guy Schnidrig", "Damian Oswald", "Sara Schärrer", "Ingrid Nyfeler", "Martin Hertach" ;
     dcterms:title "Swiss registry of plant protection products"@en ;
-    dcterms:created "2026-02-20"^^xsd:date ;
-    dcterms:modified "2026-11-24"^^xsd:date ;
+    dcterms:creator "Guy Schnidrig", "Damian Oswald", "Sara Schärrer", "Ingrid Nyfeler", "Martin Hertach" ;
     dcterms:publisher <https://www.blv.admin.ch> ;
-    owl:versionInfo "3.8.0" ;
-    owl:versionIRI <https://agriculture.ld.admin.ch/plant-protection/shape/3.8.0> ;
-    owl:priorVersion <https://agriculture.ld.admin.ch/plant-protection/shape/3.7.0> ;
-    adms:versionNotes "Version 3.8.0: Product types get German, French and Italian names from the source registry. New product types :GameRepellent and :WoundSealant (subclasses of :ChemicalPlantProtectionProduct). :Viricide renamed to :Virucide. Permission holder cardinality is now a warning. Producing country accepts any LINDAS country. Indications whose product is no longer listed point to the deprecated product placeholder. Subclass shapes no longer nest shape:Product, so warnings are no longer escalated to violations. Latest published version: https://blv-osav-usav.github.io/PSMV-RDF/shacl-documentation.html"@en ;
+    dcterms:created "2026-02-20"^^xsd:date ;
+    dcterms:modified "2026-12-02"^^xsd:date ;
+    owl:versionInfo "3.9.0" ;
+    owl:versionIRI <https://agriculture.ld.admin.ch/plant-protection/shape/3.9.0> ;
+    owl:priorVersion <https://agriculture.ld.admin.ch/plant-protection/shape/3.8.0> ;
+    adms:versionNotes "Version 3.9.0: New substance classes :Safener and :Synergist (subclasses of :Substance, on the same level as :ActiveSubstance). Substances previously typed as active substance (e.g. Cyprosulfamid, Mefenpyr-diethyl, Cloquintocet-mexyl, Isoxadifen-ethyl, Piperonyl butoxide) are now typed as safener or synergist, so counts of active substances change. The assignment is derived from a curated list until the source registry delivers the substance type. Parallel imports may inherit safeners and synergists. German label of :Substance corrected to 'Stoff'. Latest published version: https://blv-osav-usav.github.io/PSMV-RDF/shacl-documentation.html"@en ;
     doap:repository <https://github.com/BLV-OSAV-USAV/PSMV-RDF> ;
     dcat:distribution [
         dcat:downloadURL <https://raw.githubusercontent.com/BLV-OSAV-USAV/PSMV-RDF/main/rdf/shapes/data_shape.ttl> ;
@@ -321,10 +321,12 @@ shape:ParallelImport a sh:NodeShape ;
     [
         sh:order 7 ;
         sh:name "Inherited ingredients"@en, "Übernommene Inhaltsstoffe"@de ;
-        sh:description "A parallel import lists only the active substances of its reference product. Co-formulants to be declared are not inherited. Adjuvants without declared substances carry the unspecified substance placeholder."@en ;
+        sh:description "A parallel import lists only the active substances, safeners and synergists of its reference product. Co-formulants to be declared are not inherited. Adjuvants without declared substances carry the unspecified substance placeholder."@en ;
         sh:path ( :ingredient :substance ) ;
         sh:or (
             [ sh:class :ActiveSubstance ]
+            [ sh:class :Safener ]
+            [ sh:class :Synergist ]
             [ sh:class :UnspecifiedSubstance ]
         ) ;
         sh:severity sh:Warning ;
@@ -465,15 +467,15 @@ shape:PostalAddress a sh:NodeShape ;
 
 shape:Ingredient a sh:NodeShape ;
     rdfs:label "Ingredient"@en, "Inhaltsstoff"@de ;
-    rdfs:comment "Represents a constituent component of a product. It specifies both the underlying chemical or biological substance and its corresponding quantitative share within the final formulation."@en ;
+    rdfs:comment "Represents a constituent component of a product. It specifies both the underlying chemical or biological substance and its corresponding quantitative share within the final formulation. The substance can be an active substance, a safener, a synergist or a co-formulant."@en ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :Ingredient ;
     sh:nodeKind sh:BlankNode ;
     sh:property [
         sh:order 1 ;
-        sh:name "Substance"@en, "Wirkstoff"@de ;
-        sh:description "The substance that makes up this part of the formulation."@en ;
+        sh:name "Substance"@en, "Stoff"@de ;
+        sh:description "The substance that makes up this part of the formulation. Its substance type (active substance, safener, synergist or co-formulant) is given by the class of the substance."@en ;
         sh:path :substance ;
         sh:class :Substance ;
         sh:minCount 1 ;
@@ -853,8 +855,8 @@ shape:PestWithAdditionalText a sh:NodeShape ;
 
 shape:Substance a sh:NodeShape ;
     rdfs:label "Substance"@en,
-        "Wirkstoff"@de ;
-    rdfs:comment "Denotes the foundational chemical entity or active biological agent embedded within a formulation. It abstracts the physical formulation to reference the fundamental molecule or organism responsible for the product's protective action."@en ;
+        "Stoff"@de ;
+    rdfs:comment "Denotes the chemical entity or biological agent that makes up part of a formulation, independent of any specific product. The substance type is given by its subclass: active substance, safener, synergist or co-formulant."@en ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :Substance ;
@@ -886,6 +888,23 @@ shape:Substance a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
         ] .
 
+shape:Safener a sh:NodeShape ;
+    rdfs:label "Safener"@en, "Safener"@de ;
+    rdfs:comment "A substance added to a plant protection product to eliminate or reduce phytotoxic effects on certain plants. Listed separately from the active substances in the plant protection product directory. The assignment is currently derived from a curated list of substance names, as the source export does not yet deliver the substance type."@en ;
+    sh:targetClass :Safener ;
+    sh:not [
+        sh:or ( [ sh:class :ActiveSubstance ] [ sh:class :Synergist ] [ sh:class :CoFormulant ] )
+    ] ;
+    sh:message "A safener must not also be typed as active substance, synergist or co-formulant."@en .
+
+shape:Synergist a sh:NodeShape ;
+    rdfs:label "Synergist"@en, "Synergist"@de ;
+    rdfs:comment "A substance with no or only weak activity of its own that enhances the activity of the active substances in a plant protection product. Listed separately from the active substances in the plant protection product directory. The assignment is currently derived from a curated list of substance names, as the source export does not yet deliver the substance type."@en ;
+    sh:targetClass :Synergist ;
+    sh:not [
+        sh:or ( [ sh:class :ActiveSubstance ] [ sh:class :Safener ] [ sh:class :CoFormulant ] )
+    ] ;
+    sh:message "A synergist must not also be typed as active substance, safener or co-formulant."@en .
 
 shape:UnspecifiedSubstance a sh:NodeShape ;
     rdfs:label "Unspecified substance"@en, "Nicht spezifizierter Stoff"@de ;

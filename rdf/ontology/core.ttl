@@ -30,7 +30,7 @@
         "Guy Schnidrig" ;
     dcterms:title "Crop protection product ontology"@en ;
     dcterms:modified "2026-11-24"^^xsd:date ;
-    owl:versionInfo "3.8.0" ;
+    owl:versionInfo "3.9.0" ;
     owl:versionIRI <https://agriculture.ld.admin.ch/plant-protection/3.8.0> .
 
 # ==============================================================================
@@ -643,11 +643,40 @@ schema:PostalAddress a owl:Class ;
         "Un composant inactif d'un produit phytosanitaire qui soutient la formulation mais n'a pas d'activité pesticide directe. Dans l'index des produits phytosanitaires, les coformulants sont mentionnés comme substances à déclarer en plus des substances actives."@fr,
         "Un componente inattivo di un prodotto fitosanitario che supporta la formulazione ma non ha un'attività pesticida diretta. Nell'elenco dei prodotti fitosanitari, i coformulanti sono indicati come sostanze da dichiarare in aggiunta alle sostanze attive."@it ;
     skos:scopeNote
-        "Every substance that is not an active substance is a co-formulant, including older entries that the source identifies only by a numeric ID. The :UnspecifiedSubstance placeholder is not a co-formulant."@en .
+        "Every substance that is not an active substance, safener or synergist is a co-formulant, including older entries that the source identifies only by a numeric ID. The :UnspecifiedSubstance placeholder is not a co-formulant."@en .
+
+:Safener a owl:Class ;
+    rdfs:subClassOf :Substance ;
+    schema:name
+        "Safener"@en,
+        "Safener"@de,
+        "Phytoprotecteur"@fr,
+        "Antidoto agronomico"@it ;
+    schema:description
+        "A substance added to a plant protection product to eliminate or reduce phytotoxic effects of the product on certain plants. In the plant protection product directory, safeners are listed separately from the active substances."@en,
+        "Ein Stoff, der einem Pflanzenschutzmittel beigefügt wird, um phytotoxische Wirkungen des Mittels auf bestimmte Pflanzen auszuschalten oder zu verringern. Im Pflanzenschutzmittelverzeichnis werden Safener getrennt von den Wirkstoffen aufgeführt."@de,
+        "Une substance ajoutée à un produit phytosanitaire pour annuler ou réduire les effets phytotoxiques du produit sur certaines plantes. Dans le répertoire des produits phytosanitaires, les phytoprotecteurs sont mentionnés séparément des substances actives."@fr,
+        "Una sostanza aggiunta a un prodotto fitosanitario per eliminare o ridurre gli effetti fitotossici del prodotto su determinate piante. Nell'elenco dei prodotti fitosanitari, gli antidoti agronomici sono indicati separatamente dalle sostanze attive."@it .
+
+:Synergist a owl:Class ;
+    rdfs:subClassOf :Substance ;
+    schema:name
+        "Synergist"@en,
+        "Synergist"@de,
+        "Synergiste"@fr,
+        "Sinergizzante"@it ;
+    schema:description
+        "A substance that shows no or only weak activity of its own but can enhance the activity of the active substances in a plant protection product. In the plant protection product directory, synergists are listed separately from the active substances."@en,
+        "Ein Stoff, der selbst keine oder nur eine schwache Wirkung aufweist, aber die Wirkung der Wirkstoffe in einem Pflanzenschutzmittel verstärken kann. Im Pflanzenschutzmittelverzeichnis werden Synergisten getrennt von den Wirkstoffen aufgeführt."@de,
+        "Une substance qui ne présente pas ou peu d'activité propre, mais qui peut renforcer l'activité des substances actives d'un produit phytosanitaire. Dans le répertoire des produits phytosanitaires, les synergistes sont mentionnés séparément des substances actives."@fr,
+        "Una sostanza che non presenta alcuna attività propria o solo un'attività debole, ma che può potenziare l'attività delle sostanze attive di un prodotto fitosanitario. Nell'elenco dei prodotti fitosanitari, i sinergizzanti sono indicati separatamente dalle sostanze attive."@it .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( :ActiveSubstance :Safener :Synergist ) .
 
 :UnspecifiedSubstance a owl:Class ;
     rdfs:subClassOf :Substance ;
-    owl:disjointWith :ActiveSubstance, :CoFormulant ;
+    owl:disjointWith :ActiveSubstance, :CoFormulant, :Safener, :Synergist ;
     schema:name
         "Unspecified substance"@en,
         "Nicht spezifizierter Stoff"@de,
