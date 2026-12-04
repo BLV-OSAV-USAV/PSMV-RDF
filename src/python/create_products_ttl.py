@@ -97,6 +97,13 @@ def products_ttl(
           AND language IN ('de', 'fr', 'it')
           AND nullif(trim(value), '') IS NOT NULL
     """).df()
+    settlement_labels = con.execute("""
+        SELECT lower(trim(code_id)) AS code_id, language, trim(value) AS value
+        FROM Code
+        WHERE text_key = 'UseInSettlement'
+          AND language IN ('de', 'fr', 'it', 'en')
+          AND nullif(trim(value), '') IS NOT NULL
+    """).df()
 
     con.close()
 
@@ -193,6 +200,24 @@ def products_ttl(
                 graph.add((cat_uri, SCHEMA.alternateName, lit))
         else:
             graph.add((cat_uri, SCHEMA.name, lit))
+
+    # Use in settlement area: code list (text_key 'UseInSettlement')
+    for _, r in settlement_labels.iterrows():
+        code_uri = CODE[r["code_id"]]
+        graph.add((code_uri, RDF.type, BASE.SettlementAreaUse))
+        graph.add((code_uri, SCHEMA.name, Literal(r["value"], lang=r["language"])))
+
+    settlement_ids = set(settlement_labels["code_id"])
+    if not settlement_ids:
+        print("[!] No 'UseInSettlement' codes found in Code table")
+
+    # Own value per product, so sale permissions and parallel imports can fall back to the reference product
+    settlement_by_product = {
+        str(pid).strip().lower(): str(sid).strip().lower()
+        for pid, sid in zip(products_df["product_id"], products_df["NK_USE_IN_SETTLEMENT_AREA"])
+        if pd.notna(pid) and pd.notna(sid) and str(sid).strip()
+    }
+    unknown_settlement = set()
 
     # Create product triples
     for i, row in products_df.iterrows():
@@ -363,10 +388,21 @@ def products_ttl(
             if product_ref_id_str in formulation_dict:
                 for code_id in formulation_dict[product_ref_id_str]:
                     graph.add((product_uri, BASE.formulation, CODE[code_id]))
-                    
+
+            # Add use in settlement area (own value, else reference product's)
+            sid = settlement_by_product.get(product_id_str) or settlement_by_product.get(product_ref_id_str)
+            if sid:
+                if sid in settlement_ids:
+                    graph.add((product_uri, BASE.useInSettlementArea, CODE[sid]))
+                else:
+                    unknown_settlement.add(sid)
+
         except Exception as error:
             print(f"Row {i} (Product {product_id_str}): {error}")
-
+    
+    if unknown_settlement:
+        print(f"[!] Settlement area code ids not in Code table (ids changed?): {sorted(unknown_settlement)}")
+        
     # Redirect dangling reference products to a shared placeholder
     DEPRECATED_PRODUCT = PRODUCT["deprecated"]
 
