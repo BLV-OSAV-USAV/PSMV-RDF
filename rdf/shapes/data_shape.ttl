@@ -37,12 +37,11 @@ shape: a owl:Ontology ;
     dcterms:creator "Guy Schnidrig", "Damian Oswald", "Sara Schärrer", "Ingrid Nyfeler", "Martin Hertach" ;
     dcterms:publisher <https://www.blv.admin.ch> ;
     dcterms:created "2026-02-20"^^xsd:date ;
-    dcterms:modified "2026-12-02"^^xsd:date ;
-    owl:versionInfo "3.9.0" ;
-    owl:versionIRI <https://agriculture.ld.admin.ch/plant-protection/shape/3.9.0> ;
-    owl:priorVersion <https://agriculture.ld.admin.ch/plant-protection/shape/3.8.0> ;
-    adms:versionNotes "Version 3.9.0: New substance classes :Safener and :Synergist (subclasses of :Substance, on the same level as :ActiveSubstance). Substances previously typed as active substance (e.g. Cyprosulfamid, Mefenpyr-diethyl, Cloquintocet-mexyl, Isoxadifen-ethyl, Piperonyl butoxide) are now typed as safener or synergist, so counts of active substances change. The assignment is derived from a curated list until the source registry delivers the substance type. Parallel imports may inherit safeners and synergists. Parallel imports now also inherit the plant protection statements 'Zugelassen für die nichtberufliche Verwendung' and 'Darf nicht in die Hände von Kindern gelangen' from their reference product. German label of :Substance corrected to 'Stoff'. Latest published version: https://blv-osav-usav.github.io/PSMV-RDF/shacl-documentation.html"@en ;    doap:repository <https://github.com/BLV-OSAV-USAV/PSMV-RDF> ;
-    dcat:distribution [
+    dcterms:modified "2026-12-04"^^xsd:date ;
+    owl:versionInfo "3.10.0" ;
+    owl:versionIRI <https://agriculture.ld.admin.ch/plant-protection/shape/3.10.0> ;
+    owl:priorVersion <https://agriculture.ld.admin.ch/plant-protection/shape/3.9.0> ;
+    adms:versionNotes "Version 3.10.0: New property :useInSettlementArea on products, linking to the new code class :SettlementAreaUse (unrestricted, or limited according to Art. 81 PSMV). Names in all four languages come from the source registry. Parallel imports and sale permissions without their own value inherit it from their reference product. Missing German or French translations of multilingual names are now reported as warnings instead of violations; structural errors in names (wrong datatype, duplicate or unknown language, no name at all) remain violations. Latest published version: https://blv-osav-usav.github.io/PSMV-RDF/shacl-documentation.html"@en ;    dcat:distribution [
         dcat:downloadURL <https://raw.githubusercontent.com/BLV-OSAV-USAV/PSMV-RDF/main/rdf/shapes/data_shape.ttl> ;
         dcterms:format <https://www.iana.org/assignments/media-types/text/turtle>
     ] ;
@@ -236,7 +235,21 @@ shape:Product a sh:NodeShape ;
         sh:description "The indications for which this product is authorised. Inverse of the product link on the indication"@en ;
         sh:path :indication ;
         sh:class :Indication ;
-    ]  .
+    ]  ;
+    sh:property [
+        sh:order 12 ;
+        sh:name "Use in settlement areas"@en, "Verwendung im Siedlungsgebiet"@de ;
+        sh:description "Whether the product may be used in settlement areas without restriction or only with restrictions according to Art. 81 PSMV. Parallel imports and sale permissions without their own value inherit it from their reference product."@en ;
+        sh:path :useInSettlementArea ;
+        sh:class :SettlementAreaUse ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path :useInSettlementArea ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Product has no statement on use in settlement areas. For sale permissions and parallel imports, the reference product may be deprecated. Check the source data."@en ;
+    ] .
 
 shape:RegularProduct a sh:NodeShape ;
     sh:order 2 ;
@@ -340,7 +353,7 @@ shape:DeprecatedProduct a sh:NodeShape ;
     sh:in ( product:deprecated ) ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property shape:multiLanguageName,
+    sh:property shape:multiLanguageName, shape:multiLanguageNameMandatoryLanguages,
         shape:multiLanguageDescription,
         [
             sh:name "Indication"@en, "Indikation"@de ;
@@ -661,7 +674,7 @@ shape:CultureForm a sh:NodeShape ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :CultureForm ;
     sh:nodeKind sh:IRI ;
-    sh:property shape:multiLanguageName,
+    sh:property shape:multiLanguageName, shape:multiLanguageNameMandatoryLanguages,
         [
             sh:name "Code"@en ;
             sh:path schema:identifier ;
@@ -671,6 +684,15 @@ shape:CultureForm a sh:NodeShape ;
             sh:in ( "6407" "6414" ) ;
         ] .
 
+shape:SettlementAreaUse a sh:NodeShape ;
+    rdfs:label "Use in settlement areas"@en, "Verwendung im Siedlungsgebiet"@de ;
+    rdfs:comment "Whether a product may be used in settlement areas: unrestricted (uneingeschränkt) or limited according to Art. 81 PSMV (eingeschränkt). Names in all four languages are taken from the source registry."@en ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass :SettlementAreaUse ;
+    sh:nodeKind sh:IRI ;
+    sh:property shape:multiLanguageName, shape:multiLanguageNameMandatoryLanguages .
+
 shape:ApplicationArea a sh:NodeShape ;
     rdfs:label "Application Area"@en,
         "Anwendungsbereich"@de ;
@@ -678,7 +700,7 @@ shape:ApplicationArea a sh:NodeShape ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :ApplicationArea ;
-    sh:property shape:multiLanguageName,
+    sh:property shape:multiLanguageName, shape:multiLanguageNameMandatoryLanguages,
     [
         sh:name "Code"@en ;
         sh:path schema:identifier ;
@@ -694,7 +716,7 @@ shape:ApplicationComment a sh:NodeShape ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :ApplicationComment ;
-    sh:property shape:multiLanguageName,
+    sh:property shape:multiLanguageName, shape:multiLanguageNameMandatoryLanguages,
         [
             sh:name "Waiting Period"@en, "Wartefrist"@de ;
             sh:path :waitingPeriod ;
@@ -710,7 +732,7 @@ shape:Crop a sh:NodeShape ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :Crop ;
     sh:property
-        shape:multiLanguageName,
+        shape:multiLanguageName, shape:multiLanguageNameMandatoryLanguages,
         shape:identifier,
         [
             sh:name "Parent crop"@en,
@@ -729,7 +751,7 @@ shape:Obligation a sh:NodeShape ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :Obligation ;
     sh:property shape:identifier,
-        shape:multiLanguageName .
+        shape:multiLanguageName, shape:multiLanguageNameMandatoryLanguages .
 
 shape:Measure a sh:NodeShape ;
     rdfs:label "Measure"@en,
@@ -767,7 +789,7 @@ shape:Pest a sh:NodeShape ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :Pest ;
     sh:property shape:identifier,
-        shape:multiLanguageName .
+        shape:multiLanguageName, shape:multiLanguageNameMandatoryLanguages .
 
 shape:CropAdditionalText a sh:NodeShape ;
     rdfs:label "Crop additional text"@en,
@@ -777,7 +799,7 @@ shape:CropAdditionalText a sh:NodeShape ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :CropAdditionalText ;
     sh:property shape:identifier,
-        shape:multiLanguageName .
+        shape:multiLanguageName, shape:multiLanguageNameMandatoryLanguages .
 
 shape:PestAdditionalText a sh:NodeShape ;
     rdfs:label "Pest additional text"@en,
@@ -787,7 +809,7 @@ shape:PestAdditionalText a sh:NodeShape ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :PestAdditionalText ;
     sh:property shape:identifier,
-        shape:multiLanguageName .
+        shape:multiLanguageName, shape:multiLanguageNameMandatoryLanguages .
 
 shape:IngredientAdditionalText a sh:NodeShape ;
     rdfs:label "Ingredient additional text"@en,
@@ -797,7 +819,7 @@ shape:IngredientAdditionalText a sh:NodeShape ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :IngredientAdditionalText ;
     sh:property shape:identifier,
-        shape:multiLanguageName .
+        shape:multiLanguageName, shape:multiLanguageNameMandatoryLanguages .
 
 shape:CropWithAdditionalText a sh:NodeShape ;
     rdfs:label "Crop with additional text"@en, "Kultur mit Zusatztext"@de ;
@@ -857,7 +879,7 @@ shape:Substance a sh:NodeShape ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :Substance ;
     sh:property
-        shape:multiLanguageName,
+        shape:multiLanguageName, shape:multiLanguageNameMandatoryLanguages,
         [
             sh:name "IUPAC name"@en, "IUPAC-Name"@de ;
             sh:path :iupacName ;
@@ -924,7 +946,7 @@ shape:GHSLabelElement a sh:NodeShape ;
         "GHS-Beschriftung"@de ;
     rdfs:comment "Encodes a standardized hazard or precautionary directive derived from the Globally Harmonized System of Classification and Labelling of Chemicals."@en ;
     sh:property
-        shape:multiLanguageName ,
+        shape:multiLanguageName, shape:multiLanguageNameMandatoryLanguages ,
         [
             sh:name "Identifier"@en ;
             sh:order 1 ;
@@ -939,7 +961,7 @@ shape:SignalWord a sh:NodeShape ;
     rdfs:label "Signal word"@en, "Signalwort"@de ;
     rdfs:comment "A word used to indicate the relative level of severity of hazard and alert the reader to a potential hazard on the label."@en ;
     sh:targetClass :SignalWord ;
-    sh:property shape:multiLanguageName .
+    sh:property shape:multiLanguageName, shape:multiLanguageNameMandatoryLanguages .
 
 shape:HazardPictogram a sh:NodeShape ;
     sh:order 12 ;
@@ -953,7 +975,7 @@ shape:HazardPictogram a sh:NodeShape ;
             sh:minCount 1 ;
             sh:message "Hazard pictograms must follow the identifier pattern 'GHS0X' where X is a digit from 1 to 9."@en ;
         ] ,
-        shape:multiLanguageName,
+        shape:multiLanguageName, shape:multiLanguageNameMandatoryLanguages,
         [
             sh:name "Image"@en ;
             sh:description "The URI pointing to the visual representation of the pictogram."@en ;
@@ -1003,7 +1025,7 @@ shape:FormulationType a sh:NodeShape ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:property
-        shape:multiLanguageName ,
+        shape:multiLanguageName, shape:multiLanguageNameMandatoryLanguages ,
         [
             sh:order 1 ;
             sh:name "Identifier"@en, "Formulierungscode"@de ;
@@ -1033,7 +1055,7 @@ shape:ProductType a sh:NodeShape ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type rdfs:subClassOf schema:description ) ;
     sh:property
-        shape:multiLanguageName ,
+        shape:multiLanguageName, shape:multiLanguageNameMandatoryLanguages ,
         [
             sh:order 3 ;
             sh:name "Alternative name"@en, "Alternativname"@de ;
@@ -1052,7 +1074,7 @@ shape:PlantProtectionStatement a sh:NodeShape ;
     rdfs:comment "A safety or risk-mitigation statement printed on the product label. Standardised phrases carry a phrase code (e.g. SP 1, SPe 2, SPo 3); other label statements have none. The same phrase code can occur with differently worded texts."@en ;
     sh:targetClass :PlantProtectionStatement ;
     sh:property
-        shape:multiLanguageName,
+        shape:multiLanguageName, shape:multiLanguageNameMandatoryLanguages,
         [
             sh:order 1 ;
             sh:name "Phrase code"@en, "Satzcode"@de ;
@@ -1167,16 +1189,21 @@ shape:MandatoryLanguages a sh:NodeShape ;
 
 shape:multiLanguageName a sh:PropertyShape ;
     sh:name "Name"@en ;
-    sh:description """Multilingual name. German ('de') and French ('fr') translations are mandatory. Italian ('it') and English ('en') are optional. Only one entry per language is allowed, and no other languages are permitted."""@en ;
+    sh:description """Multilingual name. At least one name is required. German ('de') and French ('fr') are expected; missing translations are reported as warnings. Italian ('it') and English ('en') are optional. Only one entry per language is allowed, and no other languages are permitted."""@en ;
     sh:order 2 ;
     sh:path schema:name ;
-    sh:minCount 2 ;
+    sh:minCount 1 ;
     sh:maxCount 4 ;
     sh:datatype rdf:langString ;
     sh:uniqueLang true ;
-    sh:languageIn ( "de" "fr" "it" "en" ) ;
+    sh:languageIn ( "de" "fr" "it" "en" ) .
+
+shape:multiLanguageNameMandatoryLanguages a sh:PropertyShape ;
+    sh:path schema:name ;
     sh:qualifiedValueShape shape:MandatoryLanguages ;
-    sh:qualifiedMinCount 2 .
+    sh:qualifiedMinCount 2 ;
+    sh:severity sh:Warning ;
+    sh:message "Name is missing the German or French translation. Check the source data."@en .
 
 shape:multiLanguageDescription a sh:PropertyShape ;
     sh:name "Description"@en,

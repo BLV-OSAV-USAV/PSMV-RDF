@@ -30,7 +30,7 @@
         "Guy Schnidrig" ;
     dcterms:title "Crop protection product ontology"@en ;
     dcterms:modified "2026-11-24"^^xsd:date ;
-    owl:versionInfo "3.9.0" ;
+    owl:versionInfo "3.10.0" ;
     owl:versionIRI <https://agriculture.ld.admin.ch/plant-protection/3.8.0> .
 
 # ==============================================================================
@@ -377,6 +377,45 @@ schema:PostalAddress a owl:Class ;
         "La data dopo la quale il prodotto non può più essere venduto, generalmente a seguito della revoca dell'autorizzazione del prodotto."@it ;
     rdfs:domain :Product ;
     rdfs:range xsd:date .
+
+# Use in settlement area -------------------------------------------------------
+
+:SettlementAreaUse a owl:Class ;
+    schema:name
+        "Use in settlement areas"@en,
+        "Verwendung im Siedlungsgebiet"@de,
+        "Utilisation dans les zones urbanisées"@fr,
+        "Impiego nelle zone insediative"@it ;
+    schema:description
+        "Whether a product may be used in settlement areas without restriction or only with restrictions according to Art. 81 PSMV."@en,
+        "Ob ein Produkt im Siedlungsgebiet uneingeschränkt oder nur eingeschränkt gemäss Art. 81 PSMV verwendet werden darf."@de,
+        "Indique si un produit peut être utilisé dans les zones urbanisées sans restriction ou seulement avec des restrictions en vertu de l'art. 81 OPPh."@fr,
+        "Indica se un prodotto può essere impiegato nelle zone insediative senza restrizioni o solo con restrizioni ai sensi dell'art. 81 OPF."@it ;
+    rdfs:subClassOf
+        [
+            a owl:Restriction ;
+            owl:onProperty schema:name ;
+            owl:allValuesFrom rdf:langString ;
+        ] ,
+        [
+            a owl:Restriction ;
+            owl:onProperty schema:identifier ;
+            owl:allValuesFrom xsd:string ;
+        ] .
+
+:useInSettlementArea a owl:ObjectProperty, owl:FunctionalProperty ;
+    schema:name
+        "has use in settlement areas"@en,
+        "hat Verwendung im Siedlungsgebiet"@de,
+        "a pour utilisation dans les zones urbanisées"@fr,
+        "ha come impiego nelle zone insediative"@it ;
+    schema:description
+        "Optional; not stated for every product in the source."@en,
+        "Optional; in der Quelle nicht für jedes Produkt angegeben."@de,
+        "Facultatif ; n'est pas indiqué pour chaque produit dans la source."@fr,
+        "Facoltativo; non indicato per ogni prodotto nella fonte."@it ;
+    rdfs:domain :Product ;
+    rdfs:range :SettlementAreaUse .
 
 # ==============================================================================
 # PlantProtectionStatement
@@ -891,6 +930,8 @@ schema:legalName rdfs:subPropertyOf schema:name .
         "ha come formulazione"@it ;
     rdfs:domain :Product ;
     rdfs:range :FormulationType .
+
+
 
 # ==============================================================================
 # ADDITIONAL TEXTS
