@@ -1,11 +1,10 @@
 import sys
-from datetime import date, datetime, timezone
 from pathlib import Path
 
 import yaml
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import OWL, RDF
-from datetime import date, timedelta
+from rdflib.namespace import OWL, RDF, VOID
+from datetime import date, datetime, timedelta, timezone
 
 # local imports
 from src.python.utils.helper_functions import load_namespaces
@@ -74,7 +73,6 @@ def dataset_ttl(
     # Fallback instantiation if they are not explicitly present in namespaces.yaml
     DCTERMS = namespaces.get("dcterms", Namespace("http://purl.org/dc/terms/"))
     DCAT = namespaces.get("dcat", Namespace("http://www.w3.org/ns/dcat#"))
-    PROV = namespaces.get("prov", Namespace("http://www.w3.org/ns/prov#"))
     SHAPE = namespaces.get("shape", Namespace(str(BASE) + "shape/"))
 
     # Resolve inputs before building anything, so problems fail early
@@ -96,11 +94,13 @@ def dataset_ttl(
     graph.bind("dcterms", DCTERMS)
     graph.bind("dcat", DCAT)
     graph.bind("xsd", XSD)
+    graph.bind("void", VOID)
     graph.namespace_manager.bind("schema", SCHEMA, override=True, replace=True)
 
     # Add Types
     graph.add((dataset_uri, RDF.type, SCHEMA.Dataset))
     graph.add((dataset_uri, RDF.type, DCAT.Dataset))
+    graph.add((dataset_uri, RDF.type, VOID.Dataset))
 
     # Data as of = fetch date = state of the source data
     graph.add((dataset_uri, BASE.dataAsOf, Literal(as_of, datatype=XSD.date)))
