@@ -5,6 +5,7 @@ import pytest
 
 from src.python.utils.helper_functions import format_psm
 
+pytestmark = pytest.mark.graph
 
 @pytest.mark.parametrize(
     "raw, expected",
