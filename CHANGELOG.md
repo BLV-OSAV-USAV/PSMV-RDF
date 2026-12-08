@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.28](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.27...psmv-rdf-v0.4.28) (2026-12-08)
+
+
+### Bug Fixes
+
+* github action PR Title ([dcc03ee](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/dcc03ee56426cf9fb8d22f9dc14652ebb8925d71))
+* keep all parent relations for crops and pests and add voi ([d4a9a7e](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/d4a9a7e5d96e843f3c39ace80148bc10364d0016))
+* keep all parent relations for crops and pests and add void ([0e644f4](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/0e644f4bd73ec958495dab16d5643e0a3bcb04c7))
+
 ## [0.4.27](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.26...psmv-rdf-v0.4.27) (2026-12-04)
 
 
