@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.27](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.26...psmv-rdf-v0.4.27) (2026-12-04)
+
+
+### Features
+
+* Add siedlungsgebiet flag ([6b9a5a2](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/6b9a5a20d7ed262532a0290cda621d1aafab7c5a))
+* add use in settlement area to products ([6c8015c](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/6c8015c21d0bb80837872a84e5162a1ec4356b9f))
+
 ## [0.4.26](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.25...psmv-rdf-v0.4.26) (2026-12-02)
 
 
