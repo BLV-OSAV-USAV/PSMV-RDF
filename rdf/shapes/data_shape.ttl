@@ -24,7 +24,7 @@
 @prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
+@prefix void: <http://rdfs.org/ns/void#> .
 
 # ==============================================================================
 # DOCUMENT METADATA
@@ -38,9 +38,9 @@ shape: a owl:Ontology ;
     dcterms:publisher <https://www.blv.admin.ch> ;
     dcterms:created "2026-02-20"^^xsd:date ;
     dcterms:modified "2026-12-04"^^xsd:date ;
-    owl:versionInfo "3.10.0" ;
-    owl:versionIRI <https://agriculture.ld.admin.ch/plant-protection/shape/3.10.0> ;
-    owl:priorVersion <https://agriculture.ld.admin.ch/plant-protection/shape/3.9.0> ;
+    owl:versionInfo "3.11.0" ;
+    owl:versionIRI <https://agriculture.ld.admin.ch/plant-protection/shape/3.11.0> ;
+    owl:priorVersion <https://agriculture.ld.admin.ch/plant-protection/shape/3.10.0> ;
     adms:versionNotes "Version 3.10.0: New property :useInSettlementArea on products, linking to the new code class :SettlementAreaUse (unrestricted, or limited according to Art. 81 PSMV). Names in all four languages come from the source registry. Parallel imports and sale permissions without their own value inherit it from their reference product. Missing German or French translations of multilingual names are now reported as warnings instead of violations; structural errors in names (wrong datatype, duplicate or unknown language, no name at all) remain violations. Latest published version: https://blv-osav-usav.github.io/PSMV-RDF/shacl-documentation.html"@en ;    dcat:distribution [
         dcat:downloadURL <https://raw.githubusercontent.com/BLV-OSAV-USAV/PSMV-RDF/main/rdf/shapes/data_shape.ttl> ;
         dcterms:format <https://www.iana.org/assignments/media-types/text/turtle>
@@ -130,6 +130,20 @@ shape:Dataset a sh:NodeShape ;
             sh:pattern "^https://agriculture\\.ld\\.admin\\.ch/plant-protection/shape/[0-9]+\\.[0-9]+\\.[0-9]+$" ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
+        ] ,
+        [
+            sh:order 4 ;
+            sh:name "VoID dataset type"@en, "VoID-Datensatztyp"@de ;
+            sh:description "Required by the LINDAS cache to detect updates via schema:dateModified."@en ;
+            sh:path rdf:type ;
+            sh:hasValue void:Dataset ;
+        ] ,
+        [
+            sh:order 5 ;
+            sh:name "DCAT dataset type"@en, "DCAT-Datensatztyp"@de ;
+            sh:description "Marks the dataset for DCAT-based catalogues."@en ;
+            sh:path rdf:type ;
+            sh:hasValue dcat:Dataset ;
         ] .
 
 # ==============================================================================

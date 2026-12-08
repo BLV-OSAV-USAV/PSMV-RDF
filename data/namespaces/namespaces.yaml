@@ -14,3 +14,6 @@ pubchem_compound: https://pubchem.ncbi.nlm.nih.gov/compound/
 pubchem_substance: https://pubchem.ncbi.nlm.nih.gov/substance/
 wikidata: https://www.wikidata.org/entity/
 category: https://agriculture.ld.admin.ch/plant-protection/category/
+dcterms: http://purl.org/dc/terms/
+dcat: http://www.w3.org/ns/dcat#
+void: http://rdfs.org/ns/void#

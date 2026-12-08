@@ -12,6 +12,7 @@
 @prefix shape: <https://agriculture.ld.admin.ch/plant-protection/shape/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix void: <http://rdfs.org/ns/void#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 shape: a owl:Ontology ;
@@ -63,9 +64,9 @@ More example queries, including aggregations and queries combining several parts
     dcterms:modified "2026-12-04"^^xsd:date ;
     dcterms:publisher <https://www.blv.admin.ch> ;
     dcterms:title "Swiss registry of plant protection products"@en ;
-    owl:priorVersion shape:3.9.0 ;
-    owl:versionIRI shape:3.10.0 ;
-    owl:versionInfo "3.10.0" ;
+    owl:priorVersion shape:3.10.0 ;
+    owl:versionIRI shape:3.11.0 ;
+    owl:versionInfo "3.11.0" ;
     adms:versionNotes "Version 3.10.0: New property :useInSettlementArea on products, linking to the new code class :SettlementAreaUse (unrestricted, or limited according to Art. 81 PSMV). Names in all four languages come from the source registry. Parallel imports and sale permissions without their own value inherit it from their reference product. Missing German or French translations of multilingual names are now reported as warnings instead of violations; structural errors in names (wrong datatype, duplicate or unknown language, no name at all) remain violations. Latest published version: https://blv-osav-usav.github.io/PSMV-RDF/shacl-documentation.html"@en ;
     dcat:distribution [ dcterms:format <https://www.iana.org/assignments/media-types/text/turtle> ;
             dcat:downloadURL <https://raw.githubusercontent.com/BLV-OSAV-USAV/PSMV-RDF/main/rdf/shapes/data_shape.ttl> ] .
@@ -229,7 +230,19 @@ shape:Dataset a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:order 3 ;
             sh:path dcterms:conformsTo ;
-            sh:pattern "^https://agriculture\\.ld\\.admin\\.ch/plant-protection/shape/[0-9]+\\.[0-9]+\\.[0-9]+$" ] ;
+            sh:pattern "^https://agriculture\\.ld\\.admin\\.ch/plant-protection/shape/[0-9]+\\.[0-9]+\\.[0-9]+$" ],
+        [ sh:description "Required by the LINDAS cache to detect updates via schema:dateModified."@en ;
+            sh:hasValue void:Dataset ;
+            sh:name "VoID-Datensatztyp"@de,
+                "VoID dataset type"@en ;
+            sh:order 4 ;
+            sh:path rdf:type ],
+        [ sh:description "Marks the dataset for DCAT-based catalogues."@en ;
+            sh:hasValue dcat:Dataset ;
+            sh:name "DCAT-Datensatztyp"@de,
+                "DCAT dataset type"@en ;
+            sh:order 5 ;
+            sh:path rdf:type ] ;
     sh:targetClass schema:Dataset .
 
 shape:DeprecatedProduct a sh:NodeShape ;
@@ -729,7 +742,13 @@ shape:Product a sh:NodeShape ;
     sh:nodeKind sh:IRI ;
     sh:order 1 ;
     sh:pattern "^https://agriculture\\.ld\\.admin\\.ch/plant-protection/product/.+$" ;
-    sh:property [ sh:datatype xsd:string ;
+    sh:property [ sh:description "Product category according to the plant protection product directory. A product can have several product types. Product types are classes of the product taxonomy; groups such as biological control agents can be queried via rdfs:subClassOf."@en ;
+            sh:in ( :AntifungalBiologicalAgent :BacterialBiologicalAgent :FungalBiologicalAgent :InsectVirusAgent :BeneficialInsectAgent :BeneficialMiteAgent :BeneficialNematodeAgent :Acaricide :WettingAndAdhesionAgent :Bactericide :Disinfectant :Fungicide :GameRepellent :Herbicide :Insecticide :Pheromone :Molluscicide :PlantDefenseInducer :Nematicide :PlantGrowthRegulator :Rodenticide :SeedTreatmentProduct :StorageProtectionProduct :Virucide :WoundSealant ) ;
+            sh:name "Produkttyp"@de,
+                "Product type"@en ;
+            sh:order 0 ;
+            sh:path :productType ],
+        [ sh:datatype xsd:string ;
             sh:description "Name of the product"@en ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
@@ -802,13 +821,7 @@ shape:Product a sh:NodeShape ;
         [ sh:message "Product has no statement on use in settlement areas. For sale permissions and parallel imports, the reference product may be deprecated. Check the source data."@en ;
             sh:minCount 1 ;
             sh:path :useInSettlementArea ;
-            sh:severity sh:Warning ],
-        [ sh:description "Product category according to the plant protection product directory. A product can have several product types. Product types are classes of the product taxonomy; groups such as biological control agents can be queried via rdfs:subClassOf."@en ;
-            sh:in ( :AntifungalBiologicalAgent :BacterialBiologicalAgent :FungalBiologicalAgent :InsectVirusAgent :BeneficialInsectAgent :BeneficialMiteAgent :BeneficialNematodeAgent :Acaricide :WettingAndAdhesionAgent :Bactericide :Disinfectant :Fungicide :GameRepellent :Herbicide :Insecticide :Pheromone :Molluscicide :PlantDefenseInducer :Nematicide :PlantGrowthRegulator :Rodenticide :SeedTreatmentProduct :StorageProtectionProduct :Virucide :WoundSealant ) ;
-            sh:name "Produkttyp"@de,
-                "Product type"@en ;
-            sh:order 0 ;
-            sh:path :productType ] ;
+            sh:severity sh:Warning ] ;
     sh:targetClass :Product .
 
 shape:ProductType a sh:NodeShape ;

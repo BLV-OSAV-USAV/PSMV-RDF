@@ -36,7 +36,9 @@ def crops_ttl(
     # Read data
     con = duckdb.connect(db_path, read_only=True)
     crops_df = con.execute("SELECT * FROM CultureCode").df()
+    parents_df = con.execute("SELECT code_id, parent_id FROM CultureParent").df()
     con.close()
+
 
     # Create crop triples
     for i, row in crops_df.iterrows():
@@ -55,16 +57,20 @@ def crops_ttl(
             # Add Identifier
             graph.add((crop_uri, SCHEMA.identifier, Literal(code_id, datatype=XSD.string)))
 
-            # Add Part
-            if pd.notna(row.get("parent_id")) and str(row.get("parent_id")).strip():
-                parent_id = str(row["parent_id"]).strip().lower()
-                graph.add((crop_uri, SCHEMA.isPartOf, CROP[parent_id]))
-
             # Add language-tagged Names
             add_lang_labels(graph, crop_uri, SCHEMA.name, row)
 
         except Exception as error:
             print(f"Crop row {i} ({code_id or 'unknown'}): {error}")
+
+    # Add hierarchy (a crop can have several parents)
+    for child_id, parent_id in parents_df.itertuples(index=False):
+        graph.add((
+            CROP[child_id.strip().lower()],
+            SCHEMA.isPartOf,
+            CROP[parent_id.strip().lower()],
+        ))
+
 
     # Print graph info
     print(f"[i] Total crop triples: {len(graph)}")

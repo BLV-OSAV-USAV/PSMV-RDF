@@ -15,6 +15,7 @@
 @prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix void: <http://rdfs.org/ns/void#> .
 
 # ==============================================================================
 # ONTOLOGY METADATA
@@ -30,8 +31,8 @@
         "Guy Schnidrig" ;
     dcterms:title "Crop protection product ontology"@en ;
     dcterms:modified "2026-11-24"^^xsd:date ;
-    owl:versionInfo "3.10.0" ;
-    owl:versionIRI <https://agriculture.ld.admin.ch/plant-protection/3.8.0> .
+    owl:versionInfo "3.11.0" ;
+    owl:versionIRI <https://agriculture.ld.admin.ch/plant-protection/3.11.0> .
 
 # ==============================================================================
 # DATASET
