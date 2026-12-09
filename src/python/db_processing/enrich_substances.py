@@ -2,29 +2,26 @@ import yaml
 import duckdb
 import pandas as pd
 
+ID_COLS = [
+    "hasChebiIdentity",
+    "hasPubChemCompoundIdentity",
+    "hasPubChemSubstanceIdentity",
+    "isDefinedByBiologicalTaxon",
+]
+
 
 def load_substances_mapping(
     yaml_path: str = "data/mapping/mapping_substances_enriched.yaml",
     db_path: str = "data/processed/psmv-data.duckdb",
 ) -> None:
     with open(yaml_path) as f:
-        data = yaml.safe_load(f)
+        df = pd.DataFrame(yaml.safe_load(f)["substances"])
 
-    df = pd.DataFrame(data["substances"])
-
-    list_cols = [
-        "hasChebiIdentity",
-        "hasPubChemCompoundIdentity",
-        "hasPubChemSubstanceIdentity",
-        "isDefinedByBiologicalTaxon",
-    ]
-
-    # Build one row per schemaname, joining multi-values with a separator
+    # One row per schemaname, multi-values joined with "|"
     result = df[["schemaname"]].drop_duplicates().copy()
-
-    for col in list_cols:
+    for col in ID_COLS:
         if col in df.columns:
-            aggregated = (
+            agg = (
                 df[["schemaname", col]]
                 .explode(col)
                 .dropna(subset=[col])
@@ -32,68 +29,55 @@ def load_substances_mapping(
                 .agg(lambda x: "|".join(x.astype(str).unique()))
                 .reset_index()
             )
-            result = result.merge(aggregated, on="schemaname", how="left")
+            result = result.merge(agg, on="schemaname", how="left")
         else:
             result[col] = None
+    result = result.astype("object")
 
-    con = duckdb.connect(db_path)
+    with duckdb.connect(db_path) as con:
+        con.register("df_substances", result)
 
-    con.execute("""
-        CREATE TABLE IF NOT EXISTS substances_mapping (
-            schemaname                    TEXT,
-            hasChebiIdentity              TEXT,
-            hasPubChemCompoundIdentity    TEXT,
-            hasPubChemSubstanceIdentity   TEXT,
-            isDefinedByBiologicalTaxon    TEXT
-        );
-    """)
+        # Replace instead of append (fixes the 190x duplication)
+        con.execute(f"""
+            CREATE OR REPLACE TABLE substances_mapping AS
+            SELECT schemaname, {", ".join(ID_COLS)}
+            FROM df_substances
+        """)
 
-    result = result.astype({
-        col: "object"
-        for col in result.columns
-    })
-    
-    con.register("df_substances", result)
+        before = con.execute("SELECT COUNT(*) FROM ProductIngredientCode").fetchone()[0]
 
-    con.execute("""
-        INSERT INTO substances_mapping
-        SELECT schemaname,
-               hasChebiIdentity,
-               hasPubChemCompoundIdentity,
-               hasPubChemSubstanceIdentity,
-               isDefinedByBiologicalTaxon
-        FROM df_substances
-    """)
-    
-    before = con.execute("SELECT COUNT(*) FROM ProductIngredientCode").fetchone()[0]
+        # Drop identity columns from a previous run, if present
+        existing = {
+            c for (c,) in con.execute("""
+                SELECT column_name FROM information_schema.columns
+                WHERE table_name = 'ProductIngredientCode'
+            """).fetchall()
+        }
+        drop = [c for c in ID_COLS if c in existing]
+        p_cols = f"p.* EXCLUDE ({', '.join(drop)})" if drop else "p.*"
 
-    con.execute("""
-        CREATE OR REPLACE TABLE ProductIngredientCode AS
-        SELECT p.*,
-               s.hasChebiIdentity,
-               s.hasPubChemCompoundIdentity,
-               s.hasPubChemSubstanceIdentity,
-               s.isDefinedByBiologicalTaxon
-        FROM ProductIngredientCode p
-        LEFT JOIN (
-            SELECT DISTINCT
-                LOWER(TRIM(schemaname)) AS schemaname_key,
-                hasChebiIdentity,
-                hasPubChemCompoundIdentity,
-                hasPubChemSubstanceIdentity,
-                isDefinedByBiologicalTaxon
-            FROM substances_mapping
-        ) s
-          ON LOWER(TRIM(p.DE)) = s.schemaname_key
-    """)
-    
-    after = con.execute("SELECT COUNT(*) FROM ProductIngredientCode").fetchone()[0]
+        # One row per key, so the join cannot fan out
+        con.execute(f"""
+            CREATE OR REPLACE TABLE ProductIngredientCode AS
+            SELECT {p_cols},
+                   {", ".join(f"s.{c}" for c in ID_COLS)}
+            FROM ProductIngredientCode p
+            LEFT JOIN (
+                SELECT LOWER(TRIM(schemaname)) AS schemaname_key,
+                       {", ".join(f"ANY_VALUE({c}) AS {c}" for c in ID_COLS)}
+                FROM substances_mapping
+                GROUP BY 1
+            ) s
+              ON LOWER(TRIM(p.DE)) = s.schemaname_key
+        """)
 
-    con.close()
-    print(f"[i] Inserted {len(result)} rows into '{db_path}' (table: substances_mapping).")
-    print(f"[i] ProductIngredientCode: {before} rows before → {after} rows after replacement.")
-    
+        after = con.execute("SELECT COUNT(*) FROM ProductIngredientCode").fetchone()[0]
+
+    if after != before:
+        raise RuntimeError(f"ProductIngredientCode fan-out: {before} -> {after} rows")
+    print(f"[i] substances_mapping: {len(result)} rows.")
+    print(f"[i] ProductIngredientCode: {after} rows.")
+
 
 if __name__ == "__main__":
     load_substances_mapping()
-
