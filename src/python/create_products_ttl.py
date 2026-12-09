@@ -70,7 +70,7 @@ def products_ttl(
     con = duckdb.connect(db_path, read_only=True)
     products_df = con.execute("SELECT * FROM Product").df()
     pro_org_link_df = con.execute("SELECT * FROM ProductOrganisation").df()
-    ingredient_df = con.execute("SELECT * FROM ProductIngredient").df()
+    ingredient_df = con.execute("SELECT * FROM ProductIngredientCode").df()
     prod_cat_df = con.execute("SELECT * FROM ProductProductCategory").df()
     prod_formulation = con.execute("SELECT * FROM ProductFormulation").df()
     ingredient_text_df = con.execute("""
@@ -353,6 +353,14 @@ def products_ttl(
                     "in_gram_per_litre": "gram_per_litre",
                     "in_percent": "percent",
                 }
+
+                # Co-formulants are never published with a content value
+                is_coformulant = (
+                    pd.notna(ing_row.get("co_formulant_id"))
+                    or pd.isna(ing_row.get("active_substance_id"))
+                )
+                if is_coformulant:
+                    continue
 
                 for col, unit_key in share_columns.items():
                     raw = ing_row.get(col)

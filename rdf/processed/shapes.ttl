@@ -61,13 +61,13 @@ You can run this query in the [LINDAS SPARQL editor](https://lindas.admin.ch/spa
 
 More example queries, including aggregations and queries combining several parts of the data model, are available in the [query guide](https://blv-osav-usav.github.io/PSMV-RDF/query-guide.html).
 """@en ;
-    dcterms:modified "2026-12-04"^^xsd:date ;
+    dcterms:modified "2026-12-09"^^xsd:date ;
     dcterms:publisher <https://www.blv.admin.ch> ;
     dcterms:title "Swiss registry of plant protection products"@en ;
-    owl:priorVersion shape:3.10.0 ;
-    owl:versionIRI shape:3.11.0 ;
-    owl:versionInfo "3.11.0" ;
-    adms:versionNotes "Version 3.10.0: New property :useInSettlementArea on products, linking to the new code class :SettlementAreaUse (unrestricted, or limited according to Art. 81 PSMV). Names in all four languages come from the source registry. Parallel imports and sale permissions without their own value inherit it from their reference product. Missing German or French translations of multilingual names are now reported as warnings instead of violations; structural errors in names (wrong datatype, duplicate or unknown language, no name at all) remain violations. Latest published version: https://blv-osav-usav.github.io/PSMV-RDF/shacl-documentation.html"@en ;
+    owl:priorVersion shape:3.11.0 ;
+    owl:versionIRI shape:3.12.0 ;
+    owl:versionInfo "3.12.0" ;
+    adms:versionNotes "Version 3.12.0: Ingredients whose substance is a co-formulant must not have a share; co-formulant contents are not published. Legacy duplicates of co-formulants in the source registry are removed. Latest published version: https://blv-osav-usav.github.io/PSMV-RDF/shacl-documentation.html"@en ;
     dcat:distribution [ dcterms:format <https://www.iana.org/assignments/media-types/text/turtle> ;
             dcat:downloadURL <https://raw.githubusercontent.com/BLV-OSAV-USAV/PSMV-RDF/main/rdf/shapes/data_shape.ttl> ] .
 
@@ -451,7 +451,12 @@ shape:Ingredient a sh:NodeShape ;
     rdfs:comment "Represents a constituent component of a product. It specifies both the underlying chemical or biological substance and its corresponding quantitative share within the final formulation. The substance can be an active substance, a safener, a synergist or a co-formulant."@en ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
+    sh:message "An ingredient whose substance is a co-formulant must not have a share. Co-formulant contents are not published."@en ;
     sh:nodeKind sh:BlankNode ;
+    sh:or ( [ sh:not [ sh:property [ sh:class :CoFormulant ;
+                                sh:minCount 1 ;
+                                sh:path :substance ] ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path :share ] ] ) ;
     sh:property [ sh:class :Substance ;
             sh:description "The substance that makes up this part of the formulation. Its substance type (active substance, safener, synergist or co-formulant) is given by the class of the substance."@en ;
             sh:maxCount 1 ;
@@ -461,7 +466,7 @@ shape:Ingredient a sh:NodeShape ;
             sh:order 1 ;
             sh:path :substance ],
         [ sh:class schema:QuantitativeValue ;
-            sh:description "The share of the substance of the total formulation, either provided in g/L and/or percent."@en ;
+            sh:description "The share of the substance of the total formulation, either provided in g/L and/or percent. Not given for co-formulants, whose contents are not published."@en ;
             sh:maxCount 2 ;
             sh:minCount 0 ;
             sh:name "Anteil"@de,
