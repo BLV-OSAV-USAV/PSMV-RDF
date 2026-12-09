@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.29](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.28...psmv-rdf-v0.4.29) (2026-12-09)
+
+
+### Bug Fixes
+
+* never publish co-formulant contents; remove legacy duplicates ([dcdcdf1](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/dcdcdf1bca987ccd07ca356271c5d3cecca37cc6))
+* never publish co-formulant contents; remove legacy duplicates ([b6ffbbb](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/b6ffbbb03f3e95aa742f2b33eeb4c9e9971ed9ca))
+
 ## [0.4.28](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.27...psmv-rdf-v0.4.28) (2026-12-08)
 
 
