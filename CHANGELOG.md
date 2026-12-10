@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.30](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.29...psmv-rdf-v0.4.30) (2026-12-10)
+
+
+### Features
+
+* adapt new substance type code from export ([d46861c](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/d46861c2f36a4cfadb1f7284b5fc98f04b079966))
+* adapt new substance type code from export ([ab9f398](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/ab9f3987dab491a34c9da766628b01b30ea35cdf))
+
 ## [0.4.29](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.28...psmv-rdf-v0.4.29) (2026-12-09)
 
 
