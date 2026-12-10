@@ -21,15 +21,20 @@ FAIL_LEVELS = {
 SUMMARY_QUERY = r"""
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
-SELECT ?severity ?kind ?path ?constraint (COUNT(*) AS ?n)
+SELECT ?severity ?kind ?path ?constraint (COUNT(DISTINCT ?r) AS ?n)
        (SAMPLE(?msg) AS ?message) (SAMPLE(?focus) AS ?example)
 WHERE {
   ?r a sh:ValidationResult ;
      sh:resultSeverity ?sev ;
      sh:focusNode ?focus ;
      sh:sourceConstraintComponent ?component .
+  # nested results (sh:detail of sh:or etc.) explain a parent result; not counted on their own
+  FILTER NOT EXISTS { ?parent sh:detail ?r }
   OPTIONAL { ?r sh:resultPath ?path }
-  OPTIONAL { ?r sh:resultMessage ?msg }
+  # prefer the shape's own sh:message (language-tagged) over the validator's default text
+  OPTIONAL { ?r sh:resultMessage ?customMsg FILTER (lang(?customMsg) != "") }
+  OPTIONAL { ?r sh:resultMessage ?anyMsg }
+  BIND(COALESCE(?customMsg, ?anyMsg) AS ?msg)
   BIND(REPLACE(STR(?sev), "^.*#", "") AS ?severity)
   BIND(REPLACE(STR(?component), "^.*#", "") AS ?constraint)
   BIND(

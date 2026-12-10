@@ -48,6 +48,7 @@ ProductIngredient:
   NK_Substance: nk_substance
   PUBLIC_NAME_DE: public_name_de
   RELEVANT_CO_FORMULANT: relevant_co_formulant
+  SubstanceType: substance_type 
 
 Code:
   bk_Code: code_bk

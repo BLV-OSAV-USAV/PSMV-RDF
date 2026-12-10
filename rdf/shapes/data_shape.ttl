@@ -29,7 +29,7 @@
 # ==============================================================================
 # DOCUMENT METADATA
 # ------------------------------------------------------------------------------
-# The metadata of this document is described as it is rquired by SHACL PLAY!
+# The metadata of this document is described as it is required by SHACL Play!
 # ==============================================================================
 
 shape: a owl:Ontology ;
@@ -37,55 +37,80 @@ shape: a owl:Ontology ;
     dcterms:creator "Guy Schnidrig", "Damian Oswald", "Sara Schärrer", "Ingrid Nyfeler", "Martin Hertach" ;
     dcterms:publisher <https://www.blv.admin.ch> ;
     dcterms:created "2026-02-20"^^xsd:date ;
-    dcterms:modified "2026-12-09"^^xsd:date ;
-    owl:versionInfo "3.12.0" ;
-    owl:versionIRI <https://agriculture.ld.admin.ch/plant-protection/shape/3.12.0> ;
-    owl:priorVersion <https://agriculture.ld.admin.ch/plant-protection/shape/3.11.0> ;
-    adms:versionNotes "Version 3.12.0: Ingredients whose substance is a co-formulant must not have a share; co-formulant contents are not published. Legacy duplicates of co-formulants in the source registry are removed. Latest published version: https://blv-osav-usav.github.io/PSMV-RDF/shacl-documentation.html"@en ;
+    dcterms:modified "2026-12-10"^^xsd:date ;
+    owl:versionInfo "3.13.0" ;
+    owl:versionIRI <https://agriculture.ld.admin.ch/plant-protection/shape/3.13.0> ;
+    owl:priorVersion <https://agriculture.ld.admin.ch/plant-protection/shape/3.12.0> ;
+    adms:versionNotes "Version 3.13.0: The requirement for a street address or a post office box is checked on the address of an organization, so validation results name the organization. Organizations carry a message for the country rule. Latest published version: https://blv-osav-usav.github.io/PSMV-RDF/shacl-documentation.html"@en ;
     dcat:distribution [
         dcat:downloadURL <https://raw.githubusercontent.com/BLV-OSAV-USAV/PSMV-RDF/main/rdf/shapes/data_shape.ttl> ;
         dcterms:format <https://www.iana.org/assignments/media-types/text/turtle>
     ] ;
     dcterms:abstract
 """
-This data model describes the data of the Swiss registry for plant protection products.
-It is supposed to help the reader understand the data.
-The actual data is available on [the linked data service LINDAS](https://lindas.admin.ch/).
+This data model describes the Swiss registry of plant protection products as linked data: authorised products, their composition, authorisation holders and approved uses.
+The data is published on [LINDAS](https://lindas.admin.ch/), the linked data service of the Swiss federal administration, and can be queried with SPARQL.
 """@en ;
     dcterms:description
 """
-**NOTE:** This is filler text. Proper introduction needs to be written, still.
+The Federal Food Safety and Veterinary Office (FSVO) authorises plant protection products for use in Switzerland.
+The authorised products are listed in the [plant protection product directory](https://psm.admin.ch/).
+This data model describes the same information as linked data, encoded with the Shapes Constraint Language (SHACL).
 
-The data model in this document describes the data of the Swiss registry of plant protection products, encoded via the Shapes Constraint Language (SHACL).
+## What the data covers
 
-Fundamentally, the data model describes plant protection products and their attributes.
+- **Products**: regular authorisations, sale permissions and parallel imports, including products in a sell-out or use-up period. Sale permissions and parallel imports refer to their reference product; reference products that are no longer authorised point to a common placeholder.
+- **Composition**: the ingredients of each product. Every ingredient links to a substance, which is typed as active substance, safener, synergist or co-formulant. Shares are given in percent and/or g/L; contents of co-formulants are not published. Substances are linked to ChEBI, PubChem and Wikidata where possible.
+- **Authorisation holders**: the organizations holding the Swiss authorisation, with their postal address.
+- **Indications**: the approved uses of a product, combining application area, crop and pest with dosage, application rate, waiting period, obligations and application comments.
+- **Labelling**: GHS hazard statements, precautionary statements, pictograms and signal words, as well as plant protection statements such as SP phrases.
+- **Classifications**: product types, formulation types, culture forms and use in settlement areas.
 
-All data described by this SHACL data model is hosted on LINDAS (Linked Data Service), the linked data platform of the Swiss federal administration.
-The complete dataset is updated regularly and available at <https://lindas.admin.ch/>.
-The data can be queried with [SPARQL](https://www.w3.org/TR/sparql11-overview/), the standard query language for RDF.
-This allows precise queries across products, indications, crops, pests and substances.
+Names are given in German, French and Italian, and in English where available.
 
-The example query below lists ten parallel imports from Germany, with their names and federal admission numbers:
+## How to read this document
+
+Each section describes one class of the data model and lists its properties, with the expected value type and cardinality.
+Constraints with severity *Violation* must hold for the data to be valid.
+Constraints with severity *Warning* point to entries that are allowed but unusual, such as a product without a permission holder or a name without a French translation.
+
+## Accessing the data
+
+All data is available in the named graph `<https://lindas.admin.ch/fsvo/plant-protection-products>` on LINDAS and is updated regularly.
+The dataset node in that graph states the data state it reflects and the version of this data model it conforms to.
+
+The example query below lists all products with their federal admission number, product type and formulation, using the German names.
+A product with several product types appears once per type:
 
 ``` rq
 PREFIX : <https://agriculture.ld.admin.ch/plant-protection/>
-PREFIX country: <https://ld.admin.ch/country/>
 PREFIX schema: <http://schema.org/>
 
-SELECT ?product ?name ?admissionNumber
-FROM <https://lindas.admin.ch/fsvo/plant-protection-products>
+SELECT DISTINCT ?product ?admissionNumber ?productName ?productTypeName ?formulationName
 WHERE {
-  ?product a :ParallelImport ;
-    schema:name ?name ;
-    schema:countryOfOrigin country:DEU ;
-    :federalAdmissionNumber ?admissionNumber .
+  GRAPH <https://lindas.admin.ch/fsvo/plant-protection-products> {
+    ?product a :Product ;
+             schema:name ?productName .
+    FILTER (lang(?productName) IN ("de", ""))
+
+    OPTIONAL { ?product :federalAdmissionNumber ?admissionNumber . }
+    OPTIONAL {
+      ?product :productType ?productType .
+      ?productType schema:name ?productTypeName .
+      FILTER (lang(?productTypeName) = "de")
+    }
+    OPTIONAL {
+      ?product :formulation ?formulation .
+      ?formulation schema:name ?formulationName .
+      FILTER (lang(?formulationName) = "de")
+    }
+  }
 }
-LIMIT 10
+ORDER BY ?productName
 ```
 
 You can run this query in the [LINDAS SPARQL editor](https://lindas.admin.ch/sparql/#) by copying it into the query field.
-
-More example queries, including aggregations and queries combining several parts of the data model, are available in the [query guide](https://blv-osav-usav.github.io/PSMV-RDF/query-guide.html).
+More example queries, including aggregations and queries that combine several parts of the data model, are available in the [query guide](https://blv-osav-usav.github.io/PSMV-RDF/query-guide.html).
 """@en .
 
 <https://www.blv.admin.ch> rdfs:label "Federal Food Safety and Veterinary Office (FSVO)"@en .
@@ -97,7 +122,7 @@ More example queries, including aggregations and queries combining several parts
 shape:Dataset a sh:NodeShape ;
     sh:order 16 ;
     rdfs:label "Dataset"@en, "Datensatz"@de ;
-    rdfs:comment "Metadata of the dataset: the state of the source data it reflects, when this RDF was last written and which version of the data model it conforms to."@en ;
+    rdfs:comment "Metadata of the dataset: the data state it reflects, when it was last modified and which version of the data model it conforms to."@en ;
     sh:targetClass schema:Dataset ;
     sh:nodeKind sh:IRI ;
     sh:in ( <https://lindas.admin.ch/fsvo/plant-protection-products> ) ;
@@ -107,7 +132,7 @@ shape:Dataset a sh:NodeShape ;
         [
             sh:order 1 ;
             sh:name "Data as of"@en, "Datenstand"@de ;
-            sh:description "Date of the data state in the source registry. The registry dump is regenerated overnight, so this is the day before the fetch date. A rebuild without a new fetch keeps this date."@en ;
+            sh:description "Date of the registry data state that this dataset reflects."@en ;
             sh:path :dataAsOf ;
             sh:datatype xsd:date ;
             sh:minCount 1 ;
@@ -116,7 +141,7 @@ shape:Dataset a sh:NodeShape ;
         [
             sh:order 2 ;
             sh:name "Date modified"@en, "Änderungsdatum"@de ;
-            sh:description "Time at which this RDF was last generated. Changes with every build and is used for cache invalidation."@en ;
+            sh:description "Date and time at which this dataset was last modified."@en ;
             sh:path schema:dateModified ;
             sh:datatype xsd:dateTime ;
             sh:minCount 1 ;
@@ -404,6 +429,7 @@ shape:Organization a sh:NodeShape ;
             ]
         ]
     ) ;
+    sh:message "Organization must either have a Swiss address or a company IRI with a foreign address country."@en ;
     sh:property
         [
             sh:name "Legal name"@en ;
@@ -422,6 +448,14 @@ shape:Organization a sh:NodeShape ;
             sh:maxCount 1 ;
         ] ,
         [
+            sh:path schema:address ;
+            sh:or (
+                [ sh:property [ sh:path schema:streetAddress ; sh:minCount 1 ] ]
+                [ sh:property [ sh:path schema:postOfficeBoxNumber ; sh:minCount 1 ] ]
+            ) ;
+            sh:message "Address has neither a street address nor a post office box number. Check the source data."@en ;
+        ] ,
+        [
             sh:name "Email"@en ;
             sh:description "An electronic mail address associated with the organization. The validation pattern enforces an approximation of the RFC 5322 specification syntax for internet message formats."@en ;
             sh:path schema:email ;
@@ -437,11 +471,6 @@ shape:PostalAddress a sh:NodeShape ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass schema:PostalAddress ;
-    sh:or (
-        [ sh:property [ sh:path schema:streetAddress ; sh:minCount 1 ] ]
-        [ sh:property [ sh:path schema:postOfficeBoxNumber ; sh:minCount 1 ] ]
-    ) ;
-    sh:message "An address must have either a street address or a post office box number."@en ;
     sh:property
         [
             sh:order 1 ;
@@ -496,11 +525,6 @@ shape:Ingredient a sh:NodeShape ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :Ingredient ;
     sh:nodeKind sh:BlankNode ;
-    sh:or (
-        [ sh:not [ sh:property [ sh:path :substance ; sh:class :CoFormulant ; sh:minCount 1 ] ] ]
-        [ sh:property [ sh:path :share ; sh:maxCount 0 ] ]
-    ) ;
-    sh:message "An ingredient whose substance is a co-formulant must not have a share. Co-formulant contents are not published."@en ;
     sh:property [
         sh:order 1 ;
         sh:name "Substance"@en, "Stoff"@de ;
@@ -527,12 +551,22 @@ shape:Ingredient a sh:NodeShape ;
     sh:property [
         sh:order 3 ;
         sh:name "Additional text"@en, "Zusatztext"@de ;
-        sh:description "Qualifies the ingredient content, e.g. the corresponding copper content. Only present where the registry specifies such a text."@en ;
+        sh:description "Qualifies the ingredient content, e.g. the corresponding copper content. Only present where such a text is specified."@en ;
         sh:path :additionalText ;
         sh:class :IngredientAdditionalText ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
     ] .
+
+shape:IngredientCoFormulantShare a sh:NodeShape ;
+    rdfs:label "Co-formulant share"@en, "Anteil Beistoff"@de ;
+    rdfs:comment "Rule on ingredients: an ingredient whose substance is a co-formulant has no share, as co-formulant contents are not published."@en ;
+    sh:targetClass :Ingredient ;
+    sh:or (
+        [ sh:not [ sh:property [ sh:path :substance ; sh:class :CoFormulant ; sh:minCount 1 ] ] ]
+        [ sh:property [ sh:path :share ; sh:maxCount 0 ] ]
+    ) ;
+    sh:message "An ingredient whose substance is a co-formulant must not have a share. Co-formulant contents are not published."@en .
 
 shape:Indication a sh:NodeShape ;
     rdfs:label "Indication"@en, "Indikation"@de ;
@@ -544,37 +578,6 @@ It systematically links a target pest with the applicable cultivation domain and
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :Indication ;
-    sh:or (
-        [
-            sh:property [
-                sh:path :pest ;
-                sh:class :Pest ;
-                sh:minCount 1
-            ]
-        ]
-        [
-            sh:property [
-                sh:path :fullEffect ;
-                sh:class :Pest ;
-                sh:minCount 1
-            ]
-        ]
-        [
-            sh:property [
-                sh:path :sideEffect ;
-                sh:class :Pest ;
-                sh:minCount 1
-            ]
-        ]
-        [
-            sh:property [
-                sh:path :partialEffect ;
-                sh:class :Pest ;
-                sh:minCount 1
-            ]
-        ]
-    ) ;
-
     sh:property
         shape:identifier,
         [
@@ -609,6 +612,13 @@ It systematically links a target pest with the applicable cultivation domain and
             sh:description "A crop together with an additional text that restricts it within this indication, e.g. Gurken [Saatgut]. The crop is also listed under Cultivation."@en ;
             sh:path :cropWithAdditionalText ;
             sh:class :CropWithAdditionalText ;
+        ] ,
+        [
+            sh:order 3.6 ;
+            sh:name "Culture form"@en, "Kulturform"@de ;
+            sh:description "Cultivation setting the indication applies to (open-field or greenhouse). Optional; an indication may have both."@en ;
+            sh:path :cultureForm ;
+            sh:class :CultureForm ;
         ] ,
         [
             sh:order 4 ;
@@ -674,23 +684,27 @@ It systematically links a target pest with the applicable cultivation domain and
         [
             sh:order 9 ;
             sh:name "Waiting Period"@en, "Wartefrist"@de ;
-            sh:description "Minimum time between the last application and the harvest. A waiting period of 0 in the source is not given; the indication then has no waiting period."@en ;
+            sh:description "Minimum time between the last application and the harvest. A waiting period of 0 is not given; the indication then has no waiting period."@en ;
             sh:path :waitingPeriod ;
             sh:class schema:QuantitativeValue ;
             sh:maxCount 1 ;
-        ] ,
-        [
-            sh:order 3.6 ;
-            sh:name "Culture form"@en, "Kulturform"@de ;
-            sh:description "Cultivation setting the indication applies to (open-field or greenhouse). Optional; an indication may have both."@en ;
-            sh:path :cultureForm ;
-            sh:class :CultureForm ;
         ] .
+
+shape:IndicationPest a sh:NodeShape ;
+    rdfs:label "Indication pest"@en, "Schadorganismus der Indikation"@de ;
+    rdfs:comment "Rule on indications: every indication names at least one pest, either as pest or as full, partial or side effect."@en ;
+    sh:targetClass :Indication ;
+    sh:or (
+        [ sh:property [ sh:path :pest ; sh:class :Pest ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path :fullEffect ; sh:class :Pest ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path :partialEffect ; sh:class :Pest ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path :sideEffect ; sh:class :Pest ; sh:minCount 1 ] ]
+    ) ;
+    sh:message "Indication has no pest, full effect, partial effect or side effect."@en .
 
 shape:CultureForm a sh:NodeShape ;
     rdfs:label "Culture form"@en, "Kulturform"@de ;
-    rdfs:comment "Cultivation setting an indication applies to: open-field (Freiland) or greenhouse (Gewächshaus). The source provides no English labels; they were added for this dataset."@en ;
-    sh:closed true ;
+    rdfs:comment "Cultivation setting an indication applies to: open-field (Freiland) or greenhouse (Gewächshaus). English names are not official translations."@en ;    sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :CultureForm ;
     sh:nodeKind sh:IRI ;
@@ -706,7 +720,7 @@ shape:CultureForm a sh:NodeShape ;
 
 shape:SettlementAreaUse a sh:NodeShape ;
     rdfs:label "Use in settlement areas"@en, "Verwendung im Siedlungsgebiet"@de ;
-    rdfs:comment "Whether a product may be used in settlement areas: unrestricted (uneingeschränkt) or limited according to Art. 81 PSMV (eingeschränkt). Names in all four languages are taken from the source registry."@en ;
+    rdfs:comment "Whether a product may be used in settlement areas: unrestricted (uneingeschränkt) or limited according to Art. 81 PSMV (eingeschränkt)."@en ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :SettlementAreaUse ;
@@ -776,7 +790,8 @@ shape:Obligation a sh:NodeShape ;
 shape:Measure a sh:NodeShape ;
     rdfs:label "Measure"@en,
         "Masseinheit"@de ;
-    rdfs:comment "Unit of a dosage, application rate or waiting period as written in the admission documents, with translations. Not every unit is translated in the source, so only German is mandatory. Where a QUDT unit with the same meaning exists, it is linked via skos:exactMatch."@en ;    sh:closed true ;
+    rdfs:comment "Unit of a dosage, application rate or waiting period as written in the admission documents, with translations. Not every unit is translated, so only German is mandatory. Where a QUDT unit with the same meaning exists, it is linked via skos:exactMatch."@en ;
+    sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :Measure ;
     sh:property shape:identifier,
@@ -804,7 +819,7 @@ shape:Measure a sh:NodeShape ;
 shape:Pest a sh:NodeShape ;
     rdfs:label "Pest"@en,
         "Schadorganismus"@de ;
-    rdfs:comment "Identifies the pathogenic, competitive, or destructive organism—such as an insect species, fungal strain, or weed profile—that the corresponding plant protection product is engineered to neutralize or suppress."@en ;
+    rdfs:comment "Identifies the pathogenic, competitive or destructive organism, such as an insect species, fungal strain or weed, that the corresponding plant protection product is intended to control."@en ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :Pest ;
@@ -843,8 +858,7 @@ shape:IngredientAdditionalText a sh:NodeShape ;
 
 shape:CropWithAdditionalText a sh:NodeShape ;
     rdfs:label "Crop with additional text"@en, "Kultur mit Zusatztext"@de ;
-    rdfs:comment "Combines a crop with an additional text that applies only within a specific indication. Only created where the registry specifies such a text."@en ;
-    sh:closed true ;
+    rdfs:comment "Combines a crop with an additional text that applies only within a specific indication. Only present where such a text is specified."@en ;    sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :CropWithAdditionalText ;
     sh:nodeKind sh:IRI ;
@@ -868,7 +882,7 @@ shape:CropWithAdditionalText a sh:NodeShape ;
 
 shape:PestWithAdditionalText a sh:NodeShape ;
     rdfs:label "Pest with additional text"@en, "Schadorganismus mit Zusatztext"@de ;
-    rdfs:comment "Combines a pest with an additional text that applies only within a specific indication. Only created where the registry specifies such a text."@en ;
+    rdfs:comment "Combines a pest with an additional text that applies only within a specific indication. Only present where such a text is specified."@en ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:targetClass :PestWithAdditionalText ;
@@ -928,7 +942,7 @@ shape:Substance a sh:NodeShape ;
 
 shape:Safener a sh:NodeShape ;
     rdfs:label "Safener"@en, "Safener"@de ;
-    rdfs:comment "A substance added to a plant protection product to eliminate or reduce phytotoxic effects on certain plants. Listed separately from the active substances in the plant protection product directory. The assignment is currently derived from a curated list of substance names, as the source export does not yet deliver the substance type."@en ;
+    rdfs:comment "A substance added to a plant protection product to eliminate or reduce phytotoxic effects on certain plants. Listed separately from the active substances in the plant protection product directory."@en ;
     sh:targetClass :Safener ;
     sh:not [
         sh:or ( [ sh:class :ActiveSubstance ] [ sh:class :Synergist ] [ sh:class :CoFormulant ] )
@@ -937,7 +951,7 @@ shape:Safener a sh:NodeShape ;
 
 shape:Synergist a sh:NodeShape ;
     rdfs:label "Synergist"@en, "Synergist"@de ;
-    rdfs:comment "A substance with no or only weak activity of its own that enhances the activity of the active substances in a plant protection product. Listed separately from the active substances in the plant protection product directory. The assignment is currently derived from a curated list of substance names, as the source export does not yet deliver the substance type."@en ;
+    rdfs:comment "A substance with no or only weak activity of its own that enhances the activity of the active substances in a plant protection product. Listed separately from the active substances in the plant protection product directory."@en ;
     sh:targetClass :Synergist ;
     sh:not [
         sh:or ( [ sh:class :ActiveSubstance ] [ sh:class :Safener ] [ sh:class :CoFormulant ] )
@@ -1069,7 +1083,7 @@ shape:FormulationType a sh:NodeShape ;
 shape:ProductType a sh:NodeShape ;
     sh:order 17 ;
     rdfs:label "Product type"@en, "Produkttyp"@de ;
-    rdfs:comment "Product type of a plant protection product according to the plant protection product directory, e.g. herbicide or fungicide. German, French and Italian names are taken from the source registry, English names and descriptions from the product taxonomy."@en ;
+    rdfs:comment "Product type of a plant protection product according to the plant protection product directory, e.g. herbicide or fungicide."@en ;
     sh:targetObjectsOf :productType ;
     sh:nodeKind sh:IRI ;
     sh:closed true ;
@@ -1079,7 +1093,7 @@ shape:ProductType a sh:NodeShape ;
         [
             sh:order 3 ;
             sh:name "Alternative name"@en, "Alternativname"@de ;
-            sh:description "Synonym used in the source registry for the same product type, e.g. 'Mittel zum Schutz von Erntegütern' for storage protection products."@en ;
+            sh:description "Synonym for the same product type, e.g. 'Mittel zum Schutz von Erntegütern' for storage protection products."@en ;
             sh:path schema:alternateName ;
             sh:datatype rdf:langString ;
             sh:languageIn ( "de" "fr" "it" "en" ) ;
