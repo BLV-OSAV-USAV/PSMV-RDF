@@ -1,4 +1,5 @@
 import duckdb
+from collections import Counter
 from pathlib import Path
 import pandas as pd
 from rdflib import Graph, Namespace, URIRef, Literal
@@ -36,40 +37,23 @@ rdf_mappings = load_rdf_mappings(namespaces, namespace_map=namespace_config)
 COUNTRY_MAPPING = rdf_mappings["country_mapping"]
 TYPE_MAPPING = rdf_mappings["type_mapping"]
 
-# Substance types not delivered by the source export (yet).
-# The PSM-Verzeichnis lists these as "Safener" / "Synergist", but the dump
-# stores them as active substances. Matched on lower-cased DE/EN names,
-# parenthetical suffixes removed (e.g. "Cloquintocet (free acid)").
-# Remove once the source delivers the Stofftyp per ingredient.
-SAFENER_NAMES = {
-    "cloquintocet", "cloquintocet acid", "cloquintocet-mexyl",
-    "cyprosulfamid", "cyprosulfamide",
-    "isoxadifen-ethyl",
-    "mefenpyr-diethyl",
-    "benoxacor", "furilazole", "furilazol", "fenchlorazole", "fenchlorazol",
-}
-SYNERGIST_NAMES = {
-    "piperonyl butoxid", "piperonyl butoxide", "piperonylbutoxid",
+# Source substance_type -> substance subclass
+# (ADDITIVE_TO_DECLARE is shown as "Beistoff, zusätzlich zu deklarieren" in the PSM-Verzeichnis)
+SUBSTANCE_TYPE_CLASS = {
+    "ACTIVE_INGREDIENT": BASE.ActiveSubstance,
+    "ADDITIVE_TO_DECLARE": BASE.CoFormulant,
+    "SAFENER": BASE.Safener,
+    "SYNERGIST": BASE.Synergist,
 }
 
 
 def substance_class(row) -> URIRef:
     """Return the substance subclass for a deduplicated substance row."""
-    names = set()
-    for col in ("DE", "EN"):
-        value = row.get(col)
-        if pd.notna(value):
-            name = str(value).strip().lower()
-            names.add(name)
-            names.add(name.split(" (")[0])
-
-    if names & SAFENER_NAMES:
-        return BASE.Safener
-    if names & SYNERGIST_NAMES:
-        return BASE.Synergist
-    if pd.notna(row.get("active_substance_id")):
-        return BASE.ActiveSubstance
-    return BASE.CoFormulant
+    value = row.get("substance_type")
+    key = str(value).strip().upper() if pd.notna(value) else None
+    if key not in SUBSTANCE_TYPE_CLASS:
+        raise ValueError(f"unknown substance_type {value!r}")
+    return SUBSTANCE_TYPE_CLASS[key]
 
 
 def add_unspecified_adjuvant(graph: Graph) -> URIRef:
@@ -119,23 +103,23 @@ def substance_ttl(
     ingredient_df = con.execute("SELECT * FROM ProductIngredientCode").df()
     con.close()
     
-    # Check: each substance must have one role across all products
-    # (assumption behind typing the role at substance level)
-    roles_per_substance = (
+    # Check: each substance must have one type across all products
+    # (assumption behind typing at substance level)
+    types_per_substance = (
         ingredient_df
         .dropna(subset=["nk_codetable_substance_id"])
-        .assign(is_active=lambda d: d["active_substance_id"].notna())
-        .groupby("nk_codetable_substance_id")["is_active"]
+        .assign(substance_type=lambda d: d["substance_type"].str.strip().str.upper())
+        .groupby("nk_codetable_substance_id")["substance_type"]
         .nunique()
     )
-    mixed = roles_per_substance[roles_per_substance > 1]
+    mixed = types_per_substance[types_per_substance > 1]
     if not mixed.empty:
-        print(f"[!] {len(mixed)} substances are active in some products and co-formulant in others: "
-              f"{list(mixed.index)}")
+        print(f"[!] {len(mixed)} substances have more than one substance_type across products "
+              f"(first occurrence wins): {list(mixed.index)}")
 
     # Deduplicate nk_codetable_substance_id
     substance_df = (ingredient_df[[
-        "nk_codetable_substance_id", "IUPAC_name", "public_name_de", 
+        "nk_codetable_substance_id", "substance_type", "IUPAC_name", "public_name_de", 
         "active_substance_id", "co_formulant_id", "relevant_co_formulant", 
         "DE", "EN", "FR", "IT", "hasChebiIdentity", "hasPubChemCompoundIdentity", "hasPubChemSubstanceIdentity",
         "isDefinedByBiologicalTaxon"
@@ -144,7 +128,7 @@ def substance_ttl(
                     .drop_duplicates(subset=["nk_codetable_substance_id"])
                     .reset_index(drop=True))
 
-    typed_by_name = []
+    type_counts = Counter()
 
     # Create substance triples
     for i, row in substance_df.iterrows():
@@ -160,21 +144,11 @@ def substance_ttl(
             nk_codetable_substance_id = str(row.get("nk_codetable_substance_id")).strip().lower()
             substance_uri = SUBSTANCE[nk_codetable_substance_id]
 
-            # Every substance is a :Substance; the subclass gives the substance type:
-            # safener / synergist   -> curated name list (source does not deliver it yet)
-            # active substance table -> :ActiveSubstance
-            # co-formulant table or legacy entry -> :CoFormulant
-            # (co-formulants are shown as "Beistoff, zusätzlich zu deklarieren" in the PSM-Verzeichnis)
-            graph.add((substance_uri, RDF.type, BASE.Substance))
+            # Every substance is a :Substance; the subclass comes from substance_type
             substance_type = substance_class(row)
+            graph.add((substance_uri, RDF.type, BASE.Substance))
             graph.add((substance_uri, RDF.type, substance_type))
-
-            if substance_type in (BASE.Safener, BASE.Synergist):
-                type_name = substance_type.split("/")[-1]
-                typed_by_name.append((row.get("DE"), type_name))
-                if pd.isna(row.get("active_substance_id")):
-                    print(f"[!] {row.get('DE')} matched as {type_name} "
-                          f"but is not in the active substance table")
+            type_counts[substance_type.split("/")[-1]] += 1
                 
             # IUPAC name
             if pd.notna(row.get("IUPAC_name")):
@@ -221,9 +195,7 @@ def substance_ttl(
                 f"({substance_uri or 'unknown'}): {error}"
             )
 
-    if typed_by_name:
-        print(f"[i] {len(typed_by_name)} substances typed by name list: "
-              f"{sorted(typed_by_name)}")
+    print(f"[i] Substances by type: {dict(sorted(type_counts.items()))}")
 
     add_unspecified_adjuvant(graph)
     

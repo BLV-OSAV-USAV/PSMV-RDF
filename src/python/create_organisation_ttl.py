@@ -44,7 +44,7 @@ def organisation_ttl(
     """
     Creates RDF descriptions for organisations and their postal addresses.
     """
-
+    
     # Create empty graph
     graph = Graph()
     
