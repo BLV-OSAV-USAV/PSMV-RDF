@@ -26,6 +26,8 @@ dependencies = [
     "SPARQLWrapper>=2.0.0",
     "python-dotenv>=1.2.0",
     "pyrudof>=0.3.39",
+    "rapidfuzz>=3.14.7",
+    "zeep>=5.0.0",
 ]
 
 [dependency-groups]

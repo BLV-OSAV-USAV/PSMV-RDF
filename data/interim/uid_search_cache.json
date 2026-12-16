@@ -1,0 +1,3195 @@
+{
+ "ewia GmbH, Zweigniederlassung Zürich": [
+  {
+   "uid": "CHE-167.462.067",
+   "uid_name": "EWIA GmbH, Düsseldorf, Zweigniederlassung Zürich",
+   "uid_zip": "8003",
+   "uid_town": "Zürich",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Regaber Holding AG": [
+  {
+   "uid": "CHE-102.135.350",
+   "uid_name": "Regaber Holding AG",
+   "uid_zip": "6301",
+   "uid_town": "Zug",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-101.087.642",
+   "uid_name": "R-Holding AG",
+   "uid_zip": "8217",
+   "uid_town": "Wilchingen",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-313.672.972",
+   "uid_name": "D&R Holding AG",
+   "uid_zip": "6340",
+   "uid_town": "Baar",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.443.232",
+   "uid_name": "H&R Holding SA",
+   "uid_zip": "6850",
+   "uid_town": "Mendrisio",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-115.695.865",
+   "uid_name": "J&R Holding GmbH in Liquidation",
+   "uid_zip": "6403",
+   "uid_town": "Küssnacht am Rigi",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-107.480.475",
+   "uid_name": "R & B Holding AG in Liquidation",
+   "uid_zip": "4133",
+   "uid_town": "Pratteln",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-115.339.324",
+   "uid_name": "R&H Holding Sàrl",
+   "uid_zip": "1121",
+   "uid_town": "Bremblens",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-253.063.081",
+   "uid_name": "R+A Holding GmbH",
+   "uid_zip": "8737",
+   "uid_town": "Gommiswald",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-459.936.900",
+   "uid_name": "R+R Holding AG",
+   "uid_zip": "8834",
+   "uid_town": "Schindellegi",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-207.554.720",
+   "uid_name": "R&D Holding AG in Liquidation",
+   "uid_zip": "3977",
+   "uid_town": "Granges VS",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-355.555.467",
+   "uid_name": "R-U-E Holding GmbH",
+   "uid_zip": "9475",
+   "uid_town": "Sevelen",
+   "uid_rating": 93,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Rovagro SA": [
+  {
+   "uid": "CHE-460.068.050",
+   "uid_name": "Rovagro SA",
+   "uid_zip": "1377",
+   "uid_town": "Oulens-Echallens",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "JUMBO": [
+  {
+   "uid": "CHE-249.854.429",
+   "uid_name": "JUMOB Sàrl",
+   "uid_zip": "2853",
+   "uid_town": "Courfaivre",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-270.791.419",
+   "uid_name": "Jumbo Bistro GmbH",
+   "uid_zip": "8610",
+   "uid_town": "Uster",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-110.138.215",
+   "uid_name": "Jumbo Blandonnet SA",
+   "uid_zip": "1214",
+   "uid_town": "Vernier",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-115.221.266",
+   "uid_name": "JUMBO CONSTRUCTION SA",
+   "uid_zip": "1820",
+   "uid_town": "Montreux",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-115.556.502",
+   "uid_name": "Jumbo-Reinigungen AG",
+   "uid_zip": "7402",
+   "uid_town": "Bonaduz",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.426.653",
+   "uid_name": "Jumbo-Trans GmbH",
+   "uid_zip": "8820",
+   "uid_town": "Wädenswil",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-106.052.987",
+   "uid_name": "Jumbo-Markt AG",
+   "uid_zip": "8305",
+   "uid_town": "Dietlikon",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-114.544.809",
+   "uid_name": "Bury the Jumbo Association",
+   "uid_zip": "8003",
+   "uid_town": "Zürich",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-270.557.384",
+   "uid_name": "Domino's at Jumbo AG",
+   "uid_zip": "6314",
+   "uid_town": "Unterägeri",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-188.928.657",
+   "uid_name": "Jumbo Mail Sagl in liquidazione",
+   "uid_zip": "6900",
+   "uid_town": "Lugano",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-471.954.814",
+   "uid_name": "Jumbo Transport AG Zermatt",
+   "uid_zip": "3920",
+   "uid_town": "Zermatt",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.724.843",
+   "uid_name": "Pensionskasse Jumbo in Liquidation",
+   "uid_zip": "8305",
+   "uid_town": "Dietlikon",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-106.401.289",
+   "uid_name": "Jumbo Air Cargo 2000 SA",
+   "uid_zip": "8058",
+   "uid_town": "Zürich",
+   "uid_rating": 97,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-108.732.099",
+   "uid_name": "Jumbo-Reisen, Garage & Transporte T. Kocher",
+   "uid_zip": "3012",
+   "uid_town": "Bern",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Hauri AG": [
+  {
+   "uid": "CHE-108.493.084",
+   "uid_name": "Hauri GmbH",
+   "uid_zip": "5000",
+   "uid_town": "Aarau",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-100.402.669",
+   "uid_name": "Alfred Hauri",
+   "uid_zip": "8820",
+   "uid_town": "Wädenswil",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-111.320.337",
+   "uid_name": "André Hauri",
+   "uid_zip": "5707",
+   "uid_town": "Seengen",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-107.327.483",
+   "uid_name": "Andrea Hauri",
+   "uid_zip": "4665",
+   "uid_town": "Oftringen",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-389.282.971",
+   "uid_name": "Andreas Hauri",
+   "uid_zip": "3626",
+   "uid_town": "Hünibach",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-193.112.302",
+   "uid_name": "Angela Hauri",
+   "uid_zip": "8002",
+   "uid_town": "Zürich",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-404.106.119",
+   "uid_name": "Angelika Hauri",
+   "uid_zip": "4102",
+   "uid_town": "Binningen",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-272.288.203",
+   "uid_name": "Autowerk Hauri",
+   "uid_zip": "5745",
+   "uid_town": "Safenwil",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-116.328.576",
+   "uid_name": "Charles Hauri",
+   "uid_zip": "8553",
+   "uid_town": "Hüttlingen",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-111.320.515",
+   "uid_name": "Christian Hauri",
+   "uid_zip": "5703",
+   "uid_town": "Seon",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-319.949.310",
+   "uid_name": "Claudia Hauri",
+   "uid_zip": "4802",
+   "uid_town": "Strengelbach",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-201.457.691",
+   "uid_name": "Corinna Hauri",
+   "uid_zip": "8713",
+   "uid_town": "Uerikon",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-499.594.289",
+   "uid_name": "Corinna Hauri",
+   "uid_zip": "5630",
+   "uid_town": "Muri AG",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-366.839.609",
+   "uid_name": "Corinne Hauri",
+   "uid_zip": "5053",
+   "uid_town": "Staffelbach",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-101.592.905",
+   "uid_name": "Dieter Hauri",
+   "uid_zip": "5036",
+   "uid_town": "Oberentfelden",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-247.907.983",
+   "uid_name": "Dorfgarage Hauri AG",
+   "uid_zip": "8566",
+   "uid_town": "Neuwilen",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-188.524.604",
+   "uid_name": "Dorine Hauri",
+   "uid_zip": "4852",
+   "uid_town": "Rothrist",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-113.354.838",
+   "uid_name": "Erich Hauri",
+   "uid_zip": "4624",
+   "uid_town": "Härkingen",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-338.253.700",
+   "uid_name": "Eva Hauri",
+   "uid_zip": "3124",
+   "uid_town": "Belpberg",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-296.522.217",
+   "uid_name": "Ewa Hauri",
+   "uid_zip": "8636",
+   "uid_town": "Wald ZH",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-100.486.956",
+   "uid_name": "Gautschi & Hauri AG in Liquidation",
+   "uid_zip": "5734",
+   "uid_town": "Reinach AG",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-183.431.326",
+   "uid_name": "Gisela Hauri",
+   "uid_zip": "4310",
+   "uid_town": "Rheinfelden",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-111.326.564",
+   "uid_name": "Hanspeter Hauri",
+   "uid_zip": "5057",
+   "uid_town": "Reitnau",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-450.786.735",
+   "uid_name": "Hauri & Hauri",
+   "uid_zip": "5703",
+   "uid_town": "Seon",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-102.136.728",
+   "uid_name": "Hauri & Schmid",
+   "uid_zip": "8909",
+   "uid_town": "Zwillikon",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-109.814.825",
+   "uid_name": "Hauri AG Mägenwil",
+   "uid_zip": "5506",
+   "uid_town": "Mägenwil",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-101.482.234",
+   "uid_name": "Hauri AG Staffelbach",
+   "uid_zip": "5053",
+   "uid_town": "Staffelbach",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-178.807.704",
+   "uid_name": "Hauri Agrar AG",
+   "uid_zip": "9056",
+   "uid_town": "Gais",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-112.711.321",
+   "uid_name": "Hauri Agrartechnik GmbH",
+   "uid_zip": "9056",
+   "uid_town": "Gais",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-108.576.592",
+   "uid_name": "Hauri Architektur AG",
+   "uid_zip": "8754",
+   "uid_town": "Netstal",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Koppert Deutschland GmbH": [
+  {
+   "uid": "CHE-277.192.740",
+   "uid_name": "Koppert Deutschland GmbH, Straelen, Zweigniederlassung Sissach",
+   "uid_zip": "4450",
+   "uid_town": "Sissach",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Méoc SA": [
+  {
+   "uid": "CHE-105.756.525",
+   "uid_name": "Meoc SA",
+   "uid_zip": "1906",
+   "uid_town": "Charrat",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.777.905",
+   "uid_name": "Fondation Meoc en liquidation",
+   "uid_zip": "1906",
+   "uid_town": "Charrat",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-399.211.671",
+   "uid_name": "MEOC - Motoring Excellence Owners Club AG in Liquidation",
+   "uid_zip": "6006",
+   "uid_town": "Luzern",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "WASGOM": [],
+ "fenaco Genossenschaft - AGROLINE": [
+  {
+   "uid": "CHE-106.106.123",
+   "uid_name": "fenaco Genossenschaft",
+   "uid_zip": "3012",
+   "uid_town": "Bern",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Eric Schweizer AG": [
+  {
+   "uid": "CHE-110.463.804",
+   "uid_name": "Eric Schweizer",
+   "uid_zip": "9502",
+   "uid_town": "Braunau",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-375.980.773",
+   "uid_name": "Eric Schweizer",
+   "uid_zip": "1254",
+   "uid_town": "Jussy",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-107.912.109",
+   "uid_name": "Eric Schweizer AG",
+   "uid_zip": "3613",
+   "uid_town": "Steffisburg",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.416.347",
+   "uid_name": "Stiftung der Eric Schweizer AG",
+   "uid_zip": "4052",
+   "uid_town": "Basel",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.648.314",
+   "uid_name": "Personalvorsorgestiftung der ERIC SCHWEIZER SAMEN AG",
+   "uid_zip": "3612",
+   "uid_town": "Steffisburg",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-460.699.813",
+   "uid_name": "Orden Schweizer Aubertiner, Eric Thoma",
+   "uid_zip": "7425",
+   "uid_town": "Masein",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-443.334.730",
+   "uid_name": "Erich Schweizer",
+   "uid_zip": "7554",
+   "uid_town": "Sent",
+   "uid_rating": 93,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-111.146.660",
+   "uid_name": "Erich Schweizer-Hirzel",
+   "uid_zip": "4463",
+   "uid_town": "Buus",
+   "uid_rating": 92,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-111.096.996",
+   "uid_name": "Erich Schweizer-Buser",
+   "uid_zip": "4458",
+   "uid_town": "Eptingen",
+   "uid_rating": 92,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": null
+  }
+ ],
+ "Andermatt Biocontrol Suisse AG": [
+  {
+   "uid": "CHE-188.878.752",
+   "uid_name": "Andermatt Biocontrol Suisse AG",
+   "uid_zip": "6146",
+   "uid_town": "Grossdietwil",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-106.407.228",
+   "uid_name": "Andermatt Biocontrol AG",
+   "uid_zip": "6146",
+   "uid_town": "Grossdietwil",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-306.611.497",
+   "uid_name": "Andermatt Biocontrol Suisse AG, Succursale di Mendrisio",
+   "uid_zip": "6850",
+   "uid_town": "Mendrisio",
+   "uid_rating": 97,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-104.203.169",
+   "uid_name": "Andermatt GmbH",
+   "uid_zip": "8590",
+   "uid_town": "Romanshorn",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  }
+ ],
+ "Migros-Genossenschafts-Bund": [
+  {
+   "uid": "CHE-105.829.940",
+   "uid_name": "Migros-Genossenschafts-Bund",
+   "uid_zip": "8005",
+   "uid_town": "Zürich",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Albaugh Europe Sàrl": [
+  {
+   "uid": "CHE-112.103.297",
+   "uid_name": "Albaugh Europe Sàrl",
+   "uid_zip": "1018",
+   "uid_town": "Lausanne",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Bio-Agrar-Counsel GmbH": [
+  {
+   "uid": "CHE-108.766.460",
+   "uid_name": "Bio-Agrar-Counsel GmbH",
+   "uid_zip": "3803",
+   "uid_town": "Beatenberg",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Schneiter Agro AG": [
+  {
+   "uid": "CHE-238.481.198",
+   "uid_name": "Schneiter AGRO AG",
+   "uid_zip": "5703",
+   "uid_town": "Seon",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-424.060.644",
+   "uid_name": "schneiter",
+   "uid_zip": "4132",
+   "uid_town": "Muttenz",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-152.288.702",
+   "uid_name": "Schneitter AG",
+   "uid_zip": "4513",
+   "uid_town": "Langendorf",
+   "uid_rating": 91,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-486.477.266",
+   "uid_name": "Schneitter SA",
+   "uid_zip": "2000",
+   "uid_town": "Neuchâtel",
+   "uid_rating": 91,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Hans Müller Gärtnerei AG": [
+  {
+   "uid": "CHE-106.018.393",
+   "uid_name": "Hans Müller Gärtnerei AG",
+   "uid_zip": "9214",
+   "uid_town": "Kradolf",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-382.866.438",
+   "uid_name": "Dr. iur. Hans Müller",
+   "uid_zip": "6003",
+   "uid_town": "Luzern",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-108.345.070",
+   "uid_name": "Hans Müller",
+   "uid_zip": "5306",
+   "uid_town": "Tegerfelden",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-111.223.786",
+   "uid_name": "Hans Müller",
+   "uid_zip": "5242",
+   "uid_town": "Birr",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-108.217.012",
+   "uid_name": "Hans Müller",
+   "uid_zip": "8335",
+   "uid_town": "Hittnau",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-110.973.608",
+   "uid_name": "Hans Müller",
+   "uid_zip": "3048",
+   "uid_town": "Worblaufen",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-253.696.145",
+   "uid_name": "Hans Müller",
+   "uid_zip": "8260",
+   "uid_town": "Stein am Rhein",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-437.841.220",
+   "uid_name": "Hans Müller",
+   "uid_zip": "5273",
+   "uid_town": "Oberhofen AG",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-472.840.685",
+   "uid_name": "Hans Müller",
+   "uid_zip": "5032",
+   "uid_town": "Aarau Rohr",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-299.292.309",
+   "uid_name": "Hans Müller",
+   "uid_zip": "6103",
+   "uid_town": "Schwarzenberg LU",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-167.024.419",
+   "uid_name": "Hans Müller",
+   "uid_zip": "3236",
+   "uid_town": "Gampelen",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-107.983.693",
+   "uid_name": "Hans Müller AG",
+   "uid_zip": "8200",
+   "uid_town": "Schaffhausen",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-113.598.866",
+   "uid_name": "Hans Mueller",
+   "uid_zip": "3076",
+   "uid_town": "Worb",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-107.096.510",
+   "uid_name": "Hans Müller",
+   "uid_zip": "9554",
+   "uid_town": "Tägerschen",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-107.686.462",
+   "uid_name": "Hans Müller",
+   "uid_zip": "8260",
+   "uid_town": "Stein am Rhein",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-107.695.828",
+   "uid_name": "Hans Müller",
+   "uid_zip": "5734",
+   "uid_town": "Reinach AG",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-106.927.143",
+   "uid_name": "Hans Müller",
+   "uid_zip": "8214",
+   "uid_town": "Gächlingen",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-110.904.665",
+   "uid_name": "Hans Müller",
+   "uid_zip": "3624",
+   "uid_town": "Goldiwil (Thun)",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-103.961.729",
+   "uid_name": "Hans Müller",
+   "uid_zip": "6014",
+   "uid_town": "Luzern",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-107.788.306",
+   "uid_name": "Hans Müller",
+   "uid_zip": "4117",
+   "uid_town": "Burg im Leimental",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-102.168.496",
+   "uid_name": "Hans Müller",
+   "uid_zip": "6052",
+   "uid_town": "Hergiswil NW",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-115.752.575",
+   "uid_name": "Hans Müller",
+   "uid_zip": "6460",
+   "uid_town": "Altdorf UR",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-108.785.960",
+   "uid_name": "Hans Müller",
+   "uid_zip": "9320",
+   "uid_town": "Arbon",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-110.781.434",
+   "uid_name": "Hans Müller",
+   "uid_zip": "6023",
+   "uid_town": "Rothenburg",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-110.812.980",
+   "uid_name": "Hans Müller",
+   "uid_zip": "6235",
+   "uid_town": "Winikon",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-113.775.683",
+   "uid_name": "Hans Müller",
+   "uid_zip": "8162",
+   "uid_town": "Sünikon",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-110.996.644",
+   "uid_name": "Hans Müller",
+   "uid_zip": "3256",
+   "uid_town": "Bangerten b. Dieterswil",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-111.079.503",
+   "uid_name": "Hans Müller",
+   "uid_zip": "8634",
+   "uid_town": "Hombrechtikon",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-106.424.273",
+   "uid_name": "Hans Müller",
+   "uid_zip": "8804",
+   "uid_town": "Au ZH",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-471.407.363",
+   "uid_name": "Hans Müller",
+   "uid_zip": "6221",
+   "uid_town": "Rickenbach LU",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": null
+  }
+ ],
+ "Syngenta Agro AG": [
+  {
+   "uid": "CHE-105.974.192",
+   "uid_name": "Syngenta Agro AG",
+   "uid_zip": "4332",
+   "uid_town": "Stein AG",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-101.160.902",
+   "uid_name": "Syngenta AG",
+   "uid_zip": "4058",
+   "uid_town": "Basel",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-204.718.161",
+   "uid_name": "Syngenta Agro AG, Basel Branch",
+   "uid_zip": "4058",
+   "uid_town": "Basel",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "COMPO Jardin AG": [
+  {
+   "uid": "CHE-101.372.249",
+   "uid_name": "COMPO Jardin AG",
+   "uid_zip": "4123",
+   "uid_town": "Allschwil",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.401.274",
+   "uid_name": "ComOp AG",
+   "uid_zip": "8902",
+   "uid_town": "Urdorf",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  }
+ ],
+ "Cemag Handels AG": [
+  {
+   "uid": "CHE-107.902.424",
+   "uid_name": "Cemag Handels AG",
+   "uid_zip": "5413",
+   "uid_town": "Birmenstorf",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "KRONI AG": [
+  {
+   "uid": "CHE-498.889.894",
+   "uid_name": "KROIN AG",
+   "uid_zip": "6300",
+   "uid_town": "Zug",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-469.652.686",
+   "uid_name": "Kroni GmbH",
+   "uid_zip": "5606",
+   "uid_town": "Dintikon",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-211.520.463",
+   "uid_name": "Bekim Kroni",
+   "uid_zip": "9400",
+   "uid_town": "Rorschach",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-101.828.982",
+   "uid_name": "KRONI AG Mineralstoffe",
+   "uid_zip": "9450",
+   "uid_town": "Altstätten SG",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-307.613.079",
+   "uid_name": "Kroni Bau GmbH",
+   "uid_zip": "5522",
+   "uid_town": "Tägerig",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-107.660.014",
+   "uid_name": "Kroni Immobilien GmbH in Liquidation",
+   "uid_zip": "5415",
+   "uid_town": "Rieden AG",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-279.409.577",
+   "uid_name": "ProtectClean Kroni",
+   "uid_zip": "9424",
+   "uid_town": "Rheineck",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-393.285.033",
+   "uid_name": "Walid Kroni",
+   "uid_zip": "1442",
+   "uid_town": "Montagny-près-Yverdon",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-457.747.653",
+   "uid_name": "Albfi Kroni",
+   "uid_zip": "9463",
+   "uid_town": "Oberriet SG",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-113.335.568",
+   "uid_name": "ERA Kroni GmbH in Liquidation",
+   "uid_zip": "5606",
+   "uid_town": "Dintikon",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-259.042.893",
+   "uid_name": "KRONI eau solutions Sàrl",
+   "uid_zip": "1350",
+   "uid_town": "Orbe",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-382.522.565",
+   "uid_name": "Kroni-Tech Haustechnik GmbH",
+   "uid_zip": "4153",
+   "uid_town": "Reinach BL",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-332.609.342",
+   "uid_name": "Ibrahim Kroni-Xhemajli",
+   "uid_zip": "9463",
+   "uid_town": "Oberriet SG",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-342.727.150",
+   "uid_name": "Anne Gabrielle Elisa Kroni",
+   "uid_zip": "2800",
+   "uid_town": "Delémont",
+   "uid_rating": 97,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  }
+ ],
+ "Insektol AG Pest Control": [
+  {
+   "uid": "CHE-108.006.805",
+   "uid_name": "INSEKTOL AG PEST CONTROL",
+   "uid_zip": "8051",
+   "uid_town": "Zürich",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Sofbey SA": [
+  {
+   "uid": "CHE-463.977.641",
+   "uid_name": "SOFBEY SA",
+   "uid_zip": "6850",
+   "uid_town": "Mendrisio",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Nufarm Switzerland GmbH": [
+  {
+   "uid": "CHE-468.127.242",
+   "uid_name": "Nufarm Switzerland GmbH",
+   "uid_zip": "6331",
+   "uid_town": "Hünenberg",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-114.302.666",
+   "uid_name": "Nufarm Suisse Sàrl en liquidation",
+   "uid_zip": "1260",
+   "uid_town": "Nyon",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-112.329.111",
+   "uid_name": "N-E-S Switzerland GmbH",
+   "uid_zip": "8400",
+   "uid_town": "Winterthur",
+   "uid_rating": 93,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Dormfresh Limited, Perth (UK)": [
+  {
+   "uid": "CHE-271.108.066",
+   "uid_name": "DORMFRESH LIMITED, Perth (UK), Zweigniederlassung Basel",
+   "uid_zip": "4051",
+   "uid_town": "Basel",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Sharda Swiss Sàrl": [
+  {
+   "uid": "CHE-115.463.668",
+   "uid_name": "Sharda Swiss Sàrl",
+   "uid_zip": "3011",
+   "uid_town": "Bern",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-151.886.846",
+   "uid_name": "B&S Swiss GmbH",
+   "uid_zip": "4246",
+   "uid_town": "Wahlen b. Laufen",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-138.063.096",
+   "uid_name": "M&S SWISS Sàrl",
+   "uid_zip": "1201",
+   "uid_town": "Genève",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-433.611.419",
+   "uid_name": "S&S Swiss GmbH in Liquidation",
+   "uid_zip": "4226",
+   "uid_town": "Breitenbach",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-393.549.203",
+   "uid_name": "S & K Swiss GmbH in Liquidation",
+   "uid_zip": "8404",
+   "uid_town": "Winterthur",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-114.597.119",
+   "uid_name": "V & S Swiss AG in Liquidation",
+   "uid_zip": "4051",
+   "uid_town": "Basel",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-277.571.534",
+   "uid_name": "Swiss S&S GmbH",
+   "uid_zip": "8952",
+   "uid_town": "Schlieren",
+   "uid_rating": 91,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Hauert HBG Dünger AG": [
+  {
+   "uid": "CHE-111.737.855",
+   "uid_name": "Hauert HBG Dünger AG",
+   "uid_zip": "3257",
+   "uid_town": "Grossaffoltern",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.774.019",
+   "uid_name": "Personalfürsorgestiftung der Firma Hauert HBG Dünger AG",
+   "uid_zip": "3257",
+   "uid_town": "Grossaffoltern",
+   "uid_rating": 97,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "GNS Consult AG": [
+  {
+   "uid": "CHE-182.713.779",
+   "uid_name": "GBNC Consulting SNC",
+   "uid_zip": "1218",
+   "uid_town": "Le Grand-Saconnex",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-247.807.347",
+   "uid_name": "GNConsulting Sàrl",
+   "uid_zip": "1814",
+   "uid_town": "La Tour-de-Peilz",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-114.285.766",
+   "uid_name": "GNS CONSULT AG",
+   "uid_zip": "8274",
+   "uid_town": "Tägerwilen",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-354.581.580",
+   "uid_name": "G&N GmbH in Liquidation",
+   "uid_zip": "8049",
+   "uid_town": "Zürich",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "AGFS Switzerland GmbH": [
+  {
+   "uid": "CHE-223.656.922",
+   "uid_name": "AGFS Switzerland GmbH",
+   "uid_zip": "8001",
+   "uid_town": "Zürich",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-168.456.514",
+   "uid_name": "AGFS (Arbeitsgemeinschaft Fernsehwerbung Schweiz) AG",
+   "uid_zip": "3006",
+   "uid_town": "Bern",
+   "uid_rating": 93,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-101.015.536",
+   "uid_name": "Agfa Graphics Switzerland AG in Liquidation",
+   "uid_zip": "8600",
+   "uid_town": "Dübendorf",
+   "uid_rating": 90,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  }
+ ],
+ "Schneider Formulations Consulting": [
+  {
+   "uid": "CHE-429.885.244",
+   "uid_name": "Schneider Formulations Consulting",
+   "uid_zip": "4148",
+   "uid_town": "Pfeffingen",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-115.874.149",
+   "uid_name": "Schneider Consult GmbH",
+   "uid_zip": "3800",
+   "uid_town": "Interlaken",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-252.208.081",
+   "uid_name": "Schneider Consulting",
+   "uid_zip": "8610",
+   "uid_town": "Uster",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-104.024.885",
+   "uid_name": "Schneider Consulting GmbH",
+   "uid_zip": "3550",
+   "uid_town": "Langnau im Emmental",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-111.952.454",
+   "uid_name": "Schneider",
+   "uid_zip": "9327",
+   "uid_town": "Tübach",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-110.412.936",
+   "uid_name": "Schneider",
+   "uid_zip": "4133",
+   "uid_town": "Pratteln",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-491.001.389",
+   "uid_name": "Schneider",
+   "uid_zip": "1700",
+   "uid_town": "Fribourg",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-339.167.859",
+   "uid_name": "Schneider Fils SA",
+   "uid_zip": "1860",
+   "uid_town": "Aigle",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-447.617.871",
+   "uid_name": "Schneiders GmbH",
+   "uid_zip": "8957",
+   "uid_town": "Spreitenbach",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-458.409.006",
+   "uid_name": "Schneider",
+   "uid_zip": "8427",
+   "uid_town": "Rorbas",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-114.829.809",
+   "uid_name": "Schnider Consulting GmbH",
+   "uid_zip": "8965",
+   "uid_town": "Berikon",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-104.790.726",
+   "uid_name": "Dr. Schnetzer Consulting AG",
+   "uid_zip": "8002",
+   "uid_town": "Zürich",
+   "uid_rating": 90,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-112.740.860",
+   "uid_name": "Schmeder Consult",
+   "uid_zip": "1208",
+   "uid_town": "Genève",
+   "uid_rating": 90,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-315.190.201",
+   "uid_name": "Schnyder Consulting GmbH",
+   "uid_zip": "8008",
+   "uid_town": "Zürich",
+   "uid_rating": 90,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-114.922.604",
+   "uid_name": "Schnetzer Consulting",
+   "uid_zip": "6340",
+   "uid_town": "Baar",
+   "uid_rating": 90,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-111.735.282",
+   "uid_name": "Schnyder Consult AG",
+   "uid_zip": "3945",
+   "uid_town": "Gampel",
+   "uid_rating": 90,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-185.115.818",
+   "uid_name": "Schnyder Consulting",
+   "uid_zip": "3957",
+   "uid_town": "Bratsch",
+   "uid_rating": 90,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  }
+ ],
+ "Novozymes Switzerland AG": [
+  {
+   "uid": "CHE-101.376.945",
+   "uid_name": "Novozymes Switzerland AG",
+   "uid_zip": "4147",
+   "uid_town": "Aesch BL",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-103.619.113",
+   "uid_name": "Novozymes Switzerland Holding AG",
+   "uid_zip": "4147",
+   "uid_town": "Aesch BL",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.638.215",
+   "uid_name": "Personalvorsorgeeinrichtung der Novozymes Switzerland Holding AG in Liquidation",
+   "uid_zip": "4243",
+   "uid_town": "Dittingen",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-112.329.111",
+   "uid_name": "N-E-S Switzerland GmbH",
+   "uid_zip": "8400",
+   "uid_town": "Winterthur",
+   "uid_rating": 93,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Linde Gas Schweiz AG": [
+  {
+   "uid": "CHE-105.877.011",
+   "uid_name": "Linde Gas Schweiz AG",
+   "uid_zip": "6252",
+   "uid_town": "Dagmersellen",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-103.993.706",
+   "uid_name": "Linde Schweiz AG",
+   "uid_zip": "6252",
+   "uid_town": "Dagmersellen",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.778.365",
+   "uid_name": "Pensionskasse Linde Gas Schweiz",
+   "uid_zip": "6252",
+   "uid_town": "Dagmersellen",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.778.371",
+   "uid_name": "Wohlfahrtskasse Linde Gas Schweiz",
+   "uid_zip": "6252",
+   "uid_town": "Dagmersellen",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-229.672.753",
+   "uid_name": "Linde",
+   "uid_zip": "8184",
+   "uid_town": "Bachenbülach",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-415.993.330",
+   "uid_name": "Linde GmbH in Liquidation",
+   "uid_zip": "8048",
+   "uid_town": "Zürich",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-112.658.750",
+   "uid_name": "Zur Linde AG in Liquidation",
+   "uid_zip": "8400",
+   "uid_town": "Winterthur",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.353.669",
+   "uid_name": "Linde GmbH in Liquidation",
+   "uid_zip": "4553",
+   "uid_town": "Subingen",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  }
+ ],
+ "Omya Specialty Materials (Schweiz) AG": [
+  {
+   "uid": "CHE-417.975.544",
+   "uid_name": "Omya Specialty Materials (Schweiz) AG",
+   "uid_zip": "4665",
+   "uid_town": "Oftringen",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-110.344.938",
+   "uid_name": "Omya (Schweiz) AG",
+   "uid_zip": "4665",
+   "uid_town": "Oftringen",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-147.703.523",
+   "uid_name": "Omya (Schweiz) AG",
+   "uid_zip": "4622",
+   "uid_town": "Egerkingen",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-105.816.446",
+   "uid_name": "Omya AG",
+   "uid_zip": "4665",
+   "uid_town": "Oftringen",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Bayer (Schweiz) AG": [
+  {
+   "uid": "CHE-447.569.054",
+   "uid_name": "Bayer (Schweiz) AG",
+   "uid_zip": "4052",
+   "uid_town": "Basel",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-105.836.526",
+   "uid_name": "Bayer (Schweiz) AG",
+   "uid_zip": "8045",
+   "uid_town": "Zürich",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-420.685.710",
+   "uid_name": "Bayer CropScience Schweiz AG",
+   "uid_zip": "4052",
+   "uid_town": "Basel",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-343.871.476",
+   "uid_name": "Bayer CropScience Schweiz AG",
+   "uid_zip": "4132",
+   "uid_town": "Muttenz",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-445.331.085",
+   "uid_name": "Bayer",
+   "uid_zip": "6043",
+   "uid_town": "Adligenswil",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.714.218",
+   "uid_name": "Bayer Pensionskasse Schweiz",
+   "uid_zip": "8045",
+   "uid_town": "Zürich",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-103.055.742",
+   "uid_name": "Bayer GmbH in Liquidation",
+   "uid_zip": "6074",
+   "uid_town": "Giswil",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.714.224",
+   "uid_name": "Wohlfahrtsstiftung der Bayer (Schweiz) AG in Liquidation",
+   "uid_zip": "8045",
+   "uid_town": "Zürich",
+   "uid_rating": 97,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-111.650.800",
+   "uid_name": "Bär Zollagentur Schweiz GmbH",
+   "uid_zip": "8280",
+   "uid_town": "Kreuzlingen",
+   "uid_rating": 91,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Andermatt Biogarten AG": [
+  {
+   "uid": "CHE-110.263.547",
+   "uid_name": "Andermatt Biogarten AG",
+   "uid_zip": "6146",
+   "uid_town": "Grossdietwil",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-104.203.169",
+   "uid_name": "Andermatt GmbH",
+   "uid_zip": "8590",
+   "uid_town": "Romanshorn",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  }
+ ],
+ "Agrifutur Srl, Alfaniello": [
+  {
+   "uid": "CHE-323.421.667",
+   "uid_name": "Agrifutur Srl, Alfaniello, succursale di Lugano",
+   "uid_zip": "6900",
+   "uid_town": "Lugano",
+   "uid_rating": 97,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-310.796.218",
+   "uid_name": "Agrifuturo GmbH",
+   "uid_zip": "6460",
+   "uid_town": "Altdorf UR",
+   "uid_rating": 91,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "BASF Agro B.V. Arnhem (NL)": [
+  {
+   "uid": "CHE-100.827.649",
+   "uid_name": "BASF Agro B.V., Arnhem (NL), Zweigniederlassung Freienbach",
+   "uid_zip": "8808",
+   "uid_town": "Pfäffikon SZ",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "IFR Associés SA": [
+  {
+   "uid": "CHE-111.693.637",
+   "uid_name": "IFR Associés SA",
+   "uid_zip": "1201",
+   "uid_town": "Genève",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "A. Ziegler AG": [
+  {
+   "uid": "CHE-101.880.103",
+   "uid_name": "A. Ziegler AG",
+   "uid_zip": "6012",
+   "uid_town": "Obernau",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-185.218.418",
+   "uid_name": "a.ziegler partner gmbh in Liquidation",
+   "uid_zip": "8500",
+   "uid_town": "Frauenfeld",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-315.638.495",
+   "uid_name": "A. Ziegler Spenglerei + Bedachungen AG",
+   "uid_zip": "9606",
+   "uid_town": "Bütschwil",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-224.009.984",
+   "uid_name": "A.Line, Inh. Alina Ziegler",
+   "uid_zip": "8400",
+   "uid_town": "Winterthur",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-310.767.398",
+   "uid_name": "ZIEGLER",
+   "uid_zip": "8215",
+   "uid_town": "Hallau",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-414.653.185",
+   "uid_name": "ZIEGLER AG",
+   "uid_zip": "4334",
+   "uid_town": "Sisseln",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-105.812.224",
+   "uid_name": "ZIEGLER AG",
+   "uid_zip": "4410",
+   "uid_town": "Liestal",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-103.945.386",
+   "uid_name": "Dr. Ziegler AG in Liquidation",
+   "uid_zip": "4613",
+   "uid_town": "Rickenbach SO",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-442.922.427",
+   "uid_name": "ZIEGLER AG",
+   "uid_zip": "4145",
+   "uid_town": "Gempen",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-179.543.502",
+   "uid_name": "ZIEGLER AG",
+   "uid_zip": "4133",
+   "uid_town": "Pratteln",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-207.152.528",
+   "uid_name": "ZIEGLER AG",
+   "uid_zip": "4057",
+   "uid_town": "Basel",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-108.565.826",
+   "uid_name": "Asia à la carte, Jürg Ziegler",
+   "uid_zip": "9500",
+   "uid_town": "Wil SG",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-108.603.266",
+   "uid_name": "Wellness à la carte, Jürg Ziegler",
+   "uid_zip": "9500",
+   "uid_town": "Wil SG",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-468.810.445",
+   "uid_name": "Adelheid Ziegler",
+   "uid_zip": "8542",
+   "uid_town": "Wiesendangen",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-435.495.590",
+   "uid_name": "Aesane Ziegler",
+   "uid_zip": "1009",
+   "uid_town": "Pully",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-114.113.094",
+   "uid_name": "Alexander Ziegler",
+   "uid_zip": "4612",
+   "uid_town": "Wangen b. Olten",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-353.682.735",
+   "uid_name": "Alexandre Ziegler",
+   "uid_zip": "1245",
+   "uid_town": "Collonge-Bellerive",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-111.933.534",
+   "uid_name": "Alfred Ziegler",
+   "uid_zip": "8862",
+   "uid_town": "Schübelbach",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-174.553.195",
+   "uid_name": "ANDI ZIEGLER",
+   "uid_zip": "8500",
+   "uid_town": "Frauenfeld",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-115.890.361",
+   "uid_name": "André Ziegler",
+   "uid_zip": "3307",
+   "uid_town": "Brunnenthal",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-408.804.429",
+   "uid_name": "Andrea Ziegler",
+   "uid_zip": "6376",
+   "uid_town": "Emmetten",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-235.773.902",
+   "uid_name": "Andreas Ziegler",
+   "uid_zip": "8863",
+   "uid_town": "Buttikon SZ",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-103.927.750",
+   "uid_name": "Armin Ziegler",
+   "uid_zip": "8032",
+   "uid_town": "Zürich",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-457.979.583",
+   "uid_name": "Elke Ziegler",
+   "uid_zip": "8617",
+   "uid_town": "Mönchaltorf",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-167.126.563",
+   "uid_name": "Alain Ziegler",
+   "uid_zip": "2300",
+   "uid_town": "La Chaux-de-Fonds",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-195.890.824",
+   "uid_name": "Alain Ziegler",
+   "uid_zip": "6330",
+   "uid_town": "Cham",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-103.081.969",
+   "uid_name": "Alfred Ziegler",
+   "uid_zip": "3297",
+   "uid_town": "Leuzigen",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-417.821.763",
+   "uid_name": "Alfred Ziegler",
+   "uid_zip": "3048",
+   "uid_town": "Worblaufen",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-113.694.346",
+   "uid_name": "Arno Ziegler",
+   "uid_zip": "8247",
+   "uid_town": "Flurlingen",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-404.495.306",
+   "uid_name": "Sandra Ziegler",
+   "uid_zip": "8274",
+   "uid_town": "Tägerwilen",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  }
+ ],
+ "Amstutz-Produkte AG": [
+  {
+   "uid": "CHE-105.930.384",
+   "uid_name": "Amstutz Produkte AG",
+   "uid_zip": "6274",
+   "uid_town": "Eschenbach LU",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-402.756.861",
+   "uid_name": "Amstutz AG",
+   "uid_zip": "6014",
+   "uid_town": "Luzern",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-350.369.710",
+   "uid_name": "amstutz.gmbh in Liquidation",
+   "uid_zip": "6373",
+   "uid_town": "Ennetbürgen",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.762.559",
+   "uid_name": "Fürsorgekasse der Amstutz Produkte AG, Eschenbach",
+   "uid_zip": "6274",
+   "uid_town": "Eschenbach LU",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.762.565",
+   "uid_name": "Pensionskasse der Amstutz-Produkte AG Eschenbach",
+   "uid_zip": "6274",
+   "uid_town": "Eschenbach LU",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  }
+ ],
+ "Westland Schweiz GmbH": [
+  {
+   "uid": "CHE-291.286.446",
+   "uid_name": "Westland Schweiz GmbH",
+   "uid_zip": "8157",
+   "uid_town": "Dielsdorf",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Desinfecta AG": [
+  {
+   "uid": "CHE-115.798.790",
+   "uid_name": "Desinfecta AG",
+   "uid_zip": "3066",
+   "uid_town": "Deisswil b. Stettlen",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "ISK Biosciences (Schweiz) GmbH": [
+  {
+   "uid": "CHE-111.719.627",
+   "uid_name": "ISK Biosciences (Schweiz) GmbH",
+   "uid_zip": "3005",
+   "uid_town": "Bern",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-239.122.744",
+   "uid_name": "ISK GmbH",
+   "uid_zip": "4566",
+   "uid_town": "Kriegstetten",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Danstar Ferment AG": [
+  {
+   "uid": "CHE-101.456.260",
+   "uid_name": "Danstar Ferment AG",
+   "uid_zip": "6300",
+   "uid_town": "Zug",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Seydoux Grains Sàrl": [
+  {
+   "uid": "CHE-109.402.150",
+   "uid_name": "Dominique Seydoux Grains S.à.r.l.",
+   "uid_zip": "1468",
+   "uid_town": "Cheyres",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "MR Personal & Service GmbH": [
+  {
+   "uid": "CHE-114.587.724",
+   "uid_name": "MR Personal & Service GmbH",
+   "uid_zip": "7408",
+   "uid_town": "Cazis",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-237.751.231",
+   "uid_name": "M&R Services GmbH",
+   "uid_zip": "8180",
+   "uid_town": "Bülach",
+   "uid_rating": 97,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-102.611.824",
+   "uid_name": "M + R AG",
+   "uid_zip": "8472",
+   "uid_town": "Seuzach",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-135.107.886",
+   "uid_name": "MR GmbH",
+   "uid_zip": "8212",
+   "uid_town": "Neuhausen am Rheinfall",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-254.147.042",
+   "uid_name": "AZI Services AG",
+   "uid_zip": "4133",
+   "uid_town": "Pratteln",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-104.528.364",
+   "uid_name": "mb personal gmbh in Liquidation",
+   "uid_zip": "5105",
+   "uid_town": "Auenstein",
+   "uid_rating": 93,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.091.280",
+   "uid_name": "persona service AG",
+   "uid_zip": "4052",
+   "uid_town": "Basel",
+   "uid_rating": 91,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Leu + Gygax AG": [
+  {
+   "uid": "CHE-105.782.362",
+   "uid_name": "Leu + Gygax AG",
+   "uid_zip": "4665",
+   "uid_town": "Oftringen",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-102.085.723",
+   "uid_name": "Leu S.à r.l.",
+   "uid_zip": "6418",
+   "uid_town": "Rothenthurm",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Amreco AG": [
+  {
+   "uid": "CHE-101.249.577",
+   "uid_name": "Amerco AG",
+   "uid_zip": "8702",
+   "uid_town": "Zollikon",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-107.629.323",
+   "uid_name": "AMRECO SA",
+   "uid_zip": "1911",
+   "uid_town": "Ovronnaz",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Läubli Feuerwerk AG": [
+  {
+   "uid": "CHE-424.669.377",
+   "uid_name": "Läubli Feuerwerk AG",
+   "uid_zip": "6287",
+   "uid_town": "Aesch",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-107.974.197",
+   "uid_name": "Läubli AG in Liquidation",
+   "uid_zip": "5703",
+   "uid_town": "Seon",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  }
+ ],
+ "Renovita Wilen GmbH": [
+  {
+   "uid": "CHE-131.755.744",
+   "uid_name": "Renovita Wilen GmbH",
+   "uid_zip": "9535",
+   "uid_town": "Wilen b. Wil",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-107.068.471",
+   "uid_name": "RENOVITA AKTIENGESELLSCHAFT",
+   "uid_zip": "9535",
+   "uid_town": "Wilen b. Wil",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Kreglinger International AG": [
+  {
+   "uid": "CHE-103.907.003",
+   "uid_name": "Kreglinger International AG",
+   "uid_zip": "4052",
+   "uid_town": "Basel",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "LKC Switzerland Ltd.": [
+  {
+   "uid": "CHE-113.597.134",
+   "uid_name": "LKC Schweiz AG",
+   "uid_zip": "4414",
+   "uid_town": "Füllinsdorf",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-328.493.705",
+   "uid_name": "Dell (Switzerland) GmbH in Liquidation",
+   "uid_zip": "8008",
+   "uid_town": "Zürich",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  }
+ ],
+ "UPL Switzerland AG": [
+  {
+   "uid": "CHE-112.983.167",
+   "uid_name": "UPL Switzerland AG",
+   "uid_zip": "6343",
+   "uid_town": "Rotkreuz",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Arxada Switzerland AG": [
+  {
+   "uid": "CHE-363.568.785",
+   "uid_name": "Arxada Switzerland AG",
+   "uid_zip": "6343",
+   "uid_town": "Rotkreuz",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-379.289.405",
+   "uid_name": "Arxada AG",
+   "uid_zip": "3930",
+   "uid_town": "Visp",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Blaser Swisslube AG": [
+  {
+   "uid": "CHE-102.490.420",
+   "uid_name": "Blaser Swisslube AG",
+   "uid_zip": "3415",
+   "uid_town": "Rüegsauschachen",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-403.346.750",
+   "uid_name": "Blaser",
+   "uid_zip": "8702",
+   "uid_town": "Zollikon",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-107.135.104",
+   "uid_name": "Blaser AG in Liquidation",
+   "uid_zip": "8180",
+   "uid_town": "Bülach",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-110.253.394",
+   "uid_name": "Personalvorsorgestiftung der Firma Blaser Swisslube AG in Liquidation",
+   "uid_zip": "3415",
+   "uid_town": "Rüegsauschachen",
+   "uid_rating": 97,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-110.253.371",
+   "uid_name": "Patronale Personalfürsorgestiftung der Blaser Swisslube AG in Liquidation",
+   "uid_zip": "3415",
+   "uid_town": "Rüegsauschachen",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  }
+ ],
+ "808 Biozide Schweiz GmbH": [
+  {
+   "uid": "CHE-375.290.935",
+   "uid_name": "808 Biozide Schweiz GmbH",
+   "uid_zip": "8280",
+   "uid_town": "Kreuzlingen",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Matox AG": [
+  {
+   "uid": "CHE-107.167.506",
+   "uid_name": "Matox AG",
+   "uid_zip": "3250",
+   "uid_town": "Lyss",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-169.578.226",
+   "uid_name": "Schwab & Matox GmbH",
+   "uid_zip": "8152",
+   "uid_town": "Glattbrugg",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "ONE Agriculture AG": [
+  {
+   "uid": "CHE-390.347.123",
+   "uid_name": "ONE Agriculture AG",
+   "uid_zip": "6300",
+   "uid_town": "Zug",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-399.679.896",
+   "uid_name": "ONE",
+   "uid_zip": "1242",
+   "uid_town": "Satigny",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-276.659.267",
+   "uid_name": "ONE SA",
+   "uid_zip": "1782",
+   "uid_town": "Lossy",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Racroc AG": [
+  {
+   "uid": "CHE-103.044.804",
+   "uid_name": "Racroc AG",
+   "uid_zip": "5703",
+   "uid_town": "Seon",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "ADAMA Agriculture Swiss AG": [
+  {
+   "uid": "CHE-114.659.950",
+   "uid_name": "ADAMA Agriculture Swiss AG",
+   "uid_zip": "8200",
+   "uid_town": "Schaffhausen",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-113.207.203",
+   "uid_name": "ADAMA SA",
+   "uid_zip": "1091",
+   "uid_town": "Grandvaux",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "BASF Schweiz AG": [
+  {
+   "uid": "CHE-114.849.350",
+   "uid_name": "BASF Schweiz AG",
+   "uid_zip": "4057",
+   "uid_town": "Basel",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-106.940.385",
+   "uid_name": "BASF Schweiz AG",
+   "uid_zip": "8804",
+   "uid_town": "Au",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.484.461",
+   "uid_name": "BASF Schweiz Forschungsstiftung in Liquidation",
+   "uid_zip": "4057",
+   "uid_town": "Basel",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-116.278.688",
+   "uid_name": "MWST-Gruppe, BASF Schweiz AG",
+   "uid_zip": "4057",
+   "uid_town": "Basel",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-327.551.688",
+   "uid_name": "Atena Angestelltenverband BASF Schweiz",
+   "uid_zip": "4057",
+   "uid_town": "Basel",
+   "uid_rating": 97,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": null
+  },
+  {
+   "uid": "CHE-109.742.321",
+   "uid_name": "Pensionskasse der BASF Gruppe Schweiz",
+   "uid_zip": "4057",
+   "uid_town": "Basel",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-109.654.148",
+   "uid_name": "Pensionskasse der BASF Gruppe Schweiz, I",
+   "uid_zip": "4057",
+   "uid_town": "Basel",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  }
+ ],
+ "Stähler Suisse SA": [
+  {
+   "uid": "CHE-106.075.830",
+   "uid_name": "Stähler Suisse SA",
+   "uid_zip": "4800",
+   "uid_town": "Zofingen",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-159.107.316",
+   "uid_name": "Stähler GmbH",
+   "uid_zip": "8102",
+   "uid_town": "Oberengstringen",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-220.451.542",
+   "uid_name": "S&E (Schweiz) GmbH",
+   "uid_zip": "5040",
+   "uid_town": "Schöftland",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Douglas Switzerland GmbH": [
+  {
+   "uid": "CHE-216.279.317",
+   "uid_name": "Douglas Switzerland GmbH",
+   "uid_zip": "6300",
+   "uid_town": "Zug",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-113.942.840",
+   "uid_name": "Hunter Douglas Industries Switzerland GmbH",
+   "uid_zip": "6004",
+   "uid_town": "Luzern",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-110.298.327",
+   "uid_name": "Hunter Douglas (Schweiz) GmbH",
+   "uid_zip": "6023",
+   "uid_town": "Rothenburg",
+   "uid_rating": 95,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "SCAE - Valent BioSciences Sàrl (Switzerland)": [
+  {
+   "uid": "CHE-105.463.796",
+   "uid_name": "SCAE - Valent BioSciences (Switzerland) Sàrl",
+   "uid_zip": "1003",
+   "uid_town": "Lausanne",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "FMC IP Technology Sàrl, Zweigniederlassung Vernier": [
+  {
+   "uid": "CHE-227.876.138",
+   "uid_name": "FMC IP Technology Sàrl, succursale de Vernier",
+   "uid_zip": "1214",
+   "uid_town": "Vernier",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-169.287.912",
+   "uid_name": "FMC IP Technology GmbH",
+   "uid_zip": "8212",
+   "uid_town": "Neuhausen am Rheinfall",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-101.866.729",
+   "uid_name": "FMC Technologies GmbH",
+   "uid_zip": "6300",
+   "uid_town": "Zug",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Sintagro Swiss AG": [
+  {
+   "uid": "CHE-208.917.989",
+   "uid_name": "SINTAGRO Swiss AG",
+   "uid_zip": "4900",
+   "uid_town": "Langenthal",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-108.506.976",
+   "uid_name": "Sintagro AG",
+   "uid_zip": "6300",
+   "uid_town": "Zug",
+   "uid_rating": 98,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-151.886.846",
+   "uid_name": "B&S Swiss GmbH",
+   "uid_zip": "4246",
+   "uid_town": "Wahlen b. Laufen",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-138.063.096",
+   "uid_name": "M&S SWISS Sàrl",
+   "uid_zip": "1201",
+   "uid_town": "Genève",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-433.611.419",
+   "uid_name": "S&S Swiss GmbH in Liquidation",
+   "uid_zip": "4226",
+   "uid_town": "Breitenbach",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-393.549.203",
+   "uid_name": "S & K Swiss GmbH in Liquidation",
+   "uid_zip": "8404",
+   "uid_town": "Winterthur",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-114.597.119",
+   "uid_name": "V & S Swiss AG in Liquidation",
+   "uid_zip": "4051",
+   "uid_town": "Basel",
+   "uid_rating": 94,
+   "uid_history_match": false,
+   "uid_status": "5",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-277.571.534",
+   "uid_name": "Swiss S&S GmbH",
+   "uid_zip": "8952",
+   "uid_town": "Schlieren",
+   "uid_rating": 91,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Corteva Agriscience International Sàrl": [
+  {
+   "uid": "CHE-109.747.063",
+   "uid_name": "Corteva Agriscience International Sàrl",
+   "uid_zip": "1290",
+   "uid_town": "Versoix",
+   "uid_rating": 100,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  },
+  {
+   "uid": "CHE-150.927.141",
+   "uid_name": "STL GmbH",
+   "uid_zip": "5106",
+   "uid_town": "Veltheim AG",
+   "uid_rating": 96,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ],
+ "Medol": [
+  {
+   "uid": "CHE-106.502.654",
+   "uid_name": "Medol SA en liquidation",
+   "uid_zip": "3280",
+   "uid_town": "Murten",
+   "uid_rating": 99,
+   "uid_history_match": false,
+   "uid_status": "3",
+   "hr_status": "2"
+  }
+ ]
+}
