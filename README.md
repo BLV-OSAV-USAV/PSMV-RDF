@@ -55,7 +55,7 @@ flowchart TD
     I --> U[INT dashboard]
     W --> F{FSVO approval}
     U --> F
-    F -->|approved and unchanged| P["LINDAS PROD<br/>▶ Upload to INT and PROD"]
+    F -->|approved| P["LINDAS PROD<br/>▶ Upload to INT and PROD"]
     F -->|approved| R["Monthly data release<br/>▶ Release Monthly Data"]
  
     classDef action fill:#1c5dab,stroke:#123f75,color:#ffffff
