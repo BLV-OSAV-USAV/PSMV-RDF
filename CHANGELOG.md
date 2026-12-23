@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.4.32](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.31...psmv-rdf-v0.4.32) (2026-12-23)
+
+
+### Bug Fixes
+
+* adapt Readme to publish logic ([ffb62da](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/ffb62da04b460442e263b4a599e6966e9f38a28a))
+* graph in README ([2767ba4](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/2767ba4e108c128992efb81561f05377f0648d55))
+* small change in graph ([076ac7c](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/076ac7c707c948d977fc8ce667bbcc01a17a5523))
+
+
+### Documentation
+
+* use original file name for federal logo ([0b81271](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/0b81271c2c328da38544b8da97406936bcbdd65b))
+
 ## [0.4.31](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.30...psmv-rdf-v0.4.31) (2026-12-23)
 
 
