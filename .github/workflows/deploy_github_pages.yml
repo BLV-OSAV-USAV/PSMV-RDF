@@ -81,17 +81,19 @@ jobs:
       - name: Build SPARQL query guide
         run: |
           pandoc docs/sparql-psmv-query-guide.md \
+            --from markdown+autolink_bare_uris \
             --standalone \
             --toc \
+            --template docs/query-guide-template.html \
             --metadata title="SPARQL Query Guide: Plant Protection Products" \
             -o site/query-guide.html
           cp docs/sparql-psmv-query-guide.md site/
 
-      - name: Link query guide from index
+      # Always use the current landing page, not the copy in the artifact
+      - name: Add landing page
         run: |
-          if [ -f site/index.html ] && ! grep -q 'query-guide.html' site/index.html; then
-            sed -i 's#<body\([^>]*\)>#<body\1><p><a href="query-guide.html">SPARQL Query Guide</a></p>#' site/index.html
-          fi
+          test -f site/shacl-documentation.html
+          cp docs/index.html docs/style.css docs/swiss-logo.svg site/
 
       - name: Show what will be deployed
         run: |

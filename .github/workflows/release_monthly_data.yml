@@ -1,0 +1,120 @@
+name: Release Monthly Data
+
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month as YYYY-MM (empty = current month)"
+        required: false
+      notes:
+        description: "Notable changes (can also be edited in the draft)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-data
+  cancel-in-progress: false
+
+jobs:
+  draft-release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # graph.ttl is not committed, so build it from the committed data
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libssh2-1-dev
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Run pipeline script
+        run: uv run python service/pipeline.py
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONTH: ${{ inputs.month }}
+          NOTES: ${{ inputs.notes }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          # Files to attach
+          ASSETS: rdf/processed/graph.ttl rdf/processed/shapes.ttl
+          ONTOLOGY: rdf/ontology/*.ttl
+          SHAPES: rdf/shapes/data_shape.ttl
+        run: |
+          MONTH="${MONTH:-$(TZ=Europe/Zurich date +%Y-%m)}"
+          if [[ ! "$MONTH" =~ ^20[0-9]{2}-(0[1-9]|1[0-2])$ ]]; then
+            echo "::error::Month must look like 2026-12, got '$MONTH'"
+            exit 1
+          fi
+
+          TAG="data-$MONTH"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::error::Release or draft $TAG already exists. Delete it first to recreate it."
+            exit 1
+          fi
+
+          shopt -s nullglob
+          files=($ASSETS)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::error::No files match $ASSETS"
+            exit 1
+          fi
+
+          # Print the one distinct value matching a pattern, stop if there are none or several
+          single() {
+            local label="$1" pattern="$2" values
+            shift 2
+            mapfile -t values < <(grep -ohP "$pattern" "$@" | sort -u)
+            if [ ${#values[@]} -ne 1 ]; then
+              echo "::error::$label: expected one value in $*, found ${#values[@]}: ${values[*]}" >&2
+              return 1
+            fi
+            printf '%s' "${values[0]}"
+          }
+
+          DATE='\d{4}-\d{2}-\d{2}'
+          DATA_DATE=$(single "Data date" "dataAsOf>?\s+\"\K$DATE" "${files[@]}")
+          OWL_VERSION=$(single "OWL version" 'versionInfo>?\s+"\K[^"]+' $ONTOLOGY)
+          SHACL_DATE=$(single "SHACL date" "(?:modified|dateModified)>?\s+\"\K$DATE" $SHAPES)
+
+          CODE_VERSION=$(jq -r '.["."] // "unknown"' .release-please-manifest.json)
+          PREVIOUS=$(git tag --list 'data-*' --sort=-version:refname | head -n 1)
+          COMPARE=""
+          if [ -n "$PREVIOUS" ]; then
+            COMPARE="**All changes since $PREVIOUS:** $REPO_URL/compare/$PREVIOUS...$TAG"
+          fi
+
+          body=$(<.github/release-templates/monthly-data.md)
+          body=${body//"{{DATA_DATE}}"/"$DATA_DATE"}
+          body=${body//"{{CODE_VERSION}}"/"$CODE_VERSION"}
+          body=${body//"{{OWL_VERSION}}"/"$OWL_VERSION"}
+          body=${body//"{{SHACL_DATE}}"/"$SHACL_DATE"}
+          body=${body//"{{COMPARE}}"/"$COMPARE"}
+          body=${body//"{{NOTES}}"/"${NOTES:-No notable changes.}"}
+          printf '%s\n' "$body" > "$RUNNER_TEMP/notes.md"
+
+          # Attach a compressed copy of the graph as well
+          gzip -9nkf rdf/processed/graph.ttl
+          files+=(rdf/processed/graph.ttl.gz)
+
+          gh release create "$TAG" "${files[@]}" \
+            --draft \
+            --target "$GITHUB_SHA" \
+            --title "Data release $MONTH" \
+            --notes-file "$RUNNER_TEMP/notes.md"
+          cat "$RUNNER_TEMP/notes.md" >> "$GITHUB_STEP_SUMMARY"
