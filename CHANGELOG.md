@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.33](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.32...psmv-rdf-v0.4.33) (2026-12-23)
+
+
+### Features
+
+* add Restore Data action ([336bab0](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/336bab00aafc71da0fef5739f045049dd57d9003))
+* add Restore Data action ([4670bc9](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/4670bc9ea638ccb1171882ed38c672fdc8f4a276))
+
+
+### Bug Fixes
+
+* upload simplified ([94be4e5](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/94be4e5bd0ecfc3e8c1fe82568bb4992ff87a404))
+
 ## [0.4.32](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.31...psmv-rdf-v0.4.32) (2026-12-23)
 
 
