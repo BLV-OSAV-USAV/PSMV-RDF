@@ -3,20 +3,53 @@ name: Upload Graph to LINDAS INT and PROD
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+  actions: read
+
+# Same group as in upload_graph_int.yml, so uploads never overlap
+concurrency:
+  group: upload-lindas
+  cancel-in-progress: false
+
 jobs:
   upload:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # Only publish what was checked on INT
+      - name: Check that nothing changed since the INT upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          INT_SHA=$(gh run list --workflow upload_graph_int.yml --status success --limit 1 --json headSha --jq '.[0].headSha // empty')
+          if [ -z "$INT_SHA" ] || ! git cat-file -e "$INT_SHA^{commit}" 2>/dev/null; then
+            echo "::error::No usable INT upload found. Run 'Upload Graph to LINDAS INT' on main first."
+            exit 1
+          fi
+          CHANGED=$(git diff --name-only "$INT_SHA" HEAD -- data rdf src service uv.lock ':(exclude)rdf/processed')
+          if [ -n "$CHANGED" ]; then
+            echo "::error::Changed since the last INT upload. Upload to INT and check again."
+            echo "$CHANGED"
+            exit 1
+          fi
+          echo "Same state as the INT upload ($INT_SHA)"
 
       - name: Set up uv
         uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.12"
-          enable-caching: true
+          enable-cache: true
 
       - name: Install system dependencies
-        run: sudo apt-get install -y libssh2-1-dev
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libssh2-1-dev
 
       - name: Install dependencies
         run: uv sync --locked

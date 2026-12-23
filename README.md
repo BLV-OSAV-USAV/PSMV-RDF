@@ -41,7 +41,7 @@ To query the graph from your own code:
 
 ```mermaid
 flowchart TD
-    A[Registry CSV files] --> B[Clean and process data<br/>DuckDB]
+    A["Registry CSV files<br/>▶ Download CSVs"] --> B[Clean and process data<br/>DuckDB]
     M[Mappings] --> B
     B --> C[RDF data by class]
     C --> D[Merge and apply<br/>SPARQL rules]
@@ -50,16 +50,27 @@ flowchart TD
     D --> G[graph.ttl]
     G --> V[SHACL validation]
     S -->|rules to check against| V
-    G --> I[LINDAS INT]
+    G --> I["LINDAS INT<br/>▶ Upload to INT"]
     V -->|errors and warnings| W[Validation report]
     I --> U[INT dashboard]
     W --> F{FSVO approval}
     U --> F
-    F -->|approved| P[LINDAS PROD]
-    F -->|approved| R[Monthly data release]
+    F -->|approved and unchanged| P["LINDAS PROD<br/>▶ Upload to INT and PROD"]
+    F -->|approved| R["Monthly data release<br/>▶ Release Monthly Data"]
+ 
+    classDef action fill:#1c5dab,stroke:#123f75,color:#ffffff
+    class A,I,P,R action
 ```
+ 
+Blue boxes marked with ▶ are GitHub Actions that are started manually:
+ 
+| Step | GitHub Action |
+|---|---|
+| Get new data (starts the pipeline automatically) | [Download CSVs](https://github.com/BLV-OSAV-USAV/PSMV-RDF/actions/workflows/fetch_data.yml) |
+| Upload to INT | [Upload Graph to LINDAS INT](https://github.com/BLV-OSAV-USAV/PSMV-RDF/actions/workflows/upload_graph_int.yml) |
+| Upload to PROD after approval | [Upload Graph to LINDAS INT and PROD](https://github.com/BLV-OSAV-USAV/PSMV-RDF/actions/workflows/upload_graph_int_prod.yml) |
+| Create the monthly data release | [Release Monthly Data](https://github.com/BLV-OSAV-USAV/PSMV-RDF/actions/workflows/release_monthly_data.yml) |
 
-New data goes to the LINDAS test environment (INT) first. The FSVO checks it in the INT dashboard, together with the validation report. Only after its approval is the data published on PROD.
 
 ## Run the pipeline locally
 
