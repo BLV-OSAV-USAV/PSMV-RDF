@@ -1,0 +1,41 @@
+name: Restore Data
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Data release to go back to, e.g. data-2026-11"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+
+      - name: Restore data/raw from the release
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          if [[ ! "$TAG" =~ ^data-20[0-9]{2}-(0[1-9]|1[0-2])$ ]] || ! git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "::error::Data release '$TAG' not found. Available:"
+            git tag --list 'data-*'
+            exit 1
+          fi
+          git restore --source="$TAG" --staged --worktree -- data/raw
+          if git diff --cached --quiet; then
+            echo "data/raw is already the same as in $TAG"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(data): restore data from $TAG"
+          git push origin HEAD:main
