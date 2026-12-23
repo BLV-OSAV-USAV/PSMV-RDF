@@ -22,3 +22,18 @@ jobs:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN_PSMV }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+
+      # Code releases must not take the "Latest" label from the monthly data
+      - name: Keep data release marked as latest
+        if: steps.release.outputs.release_created == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG=$(gh release list --exclude-drafts --limit 200 --json tagName \
+                --jq '[.[].tagName | select(startswith("data-"))] | sort | last // empty')
+          if [ -n "$TAG" ]; then
+            gh release edit "$TAG" --latest
+          else
+            echo "No data release yet"
+          fi
