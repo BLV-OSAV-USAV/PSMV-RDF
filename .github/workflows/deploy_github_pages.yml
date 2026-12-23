@@ -93,7 +93,7 @@ jobs:
       - name: Add landing page
         run: |
           test -f site/shacl-documentation.html
-          cp docs/index.html docs/style.css docs/swiss-logo.svg site/
+          cp docs/index.html docs/style.css docs/Logo_RGB_farbig_positiv.svg site/
 
       - name: Show what will be deployed
         run: |
