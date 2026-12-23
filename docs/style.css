@@ -22,13 +22,13 @@ main { padding-top: 3rem; padding-bottom: 4rem; }
 h1 { font-size: 2rem; font-weight: 600; margin: 0 0 0.5rem; }
 .lead { color: var(--muted); font-size: 1.1rem; margin: 0 0 2.5rem; }
 .cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-a.card { display: block; padding: 1.5rem; background: var(--bg); border: 1px solid var(--line);
+a.card { display: flex; flex-direction: column; padding: 1.5rem; background: var(--bg); border: 1px solid var(--line);
          border-radius: 4px; color: inherit; text-decoration: none;
          transition: box-shadow 0.15s, border-color 0.15s; }
 a.card:hover { border-color: var(--link); box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
 a.card h2 { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.4rem; color: var(--link); }
 a.card p { margin: 0; color: var(--muted); }
-a.card .arrow { display: inline-block; margin-top: 1rem; color: var(--link); font-weight: 600; }
+a.card .arrow { margin-top: auto; padding-top: 1rem; color: var(--link); font-weight: 600; }
 .info { margin-top: 2rem; padding: 1.5rem; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
 .info h2 { margin: 0 0 1rem; font-size: 1.15rem; font-weight: 600; }
 .info dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; margin: 0; }
