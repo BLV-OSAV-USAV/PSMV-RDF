@@ -46,9 +46,10 @@ flowchart TD
     B --> C[RDF data by class]
     C --> D[Merge and apply<br/>SPARQL rules]
     O[Ontology] --> D
-    S[SHACL shapes] --> D
+    S[SHACL shapes] -->|published with the data| D
     D --> G[graph.ttl]
     G --> V[SHACL validation]
+    S -->|rules to check against| V
     G --> I[LINDAS INT]
     V -->|errors and warnings| W[Validation report]
     I --> U[INT dashboard]
