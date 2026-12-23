@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$pagetitle$</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+$if(highlighting-css)$
+  <style>
+$highlighting-css$
+  </style>
+$endif$
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="swiss-logo.svg" alt="Schweizerische Eidgenossenschaft, Confédération suisse, Confederazione Svizzera, Confederaziun svizra">
+      </div>
+      <div class="divider"></div>
+      <div class="office">Federal Food Safety and Veterinary Office FSVO</div>
+    </div>
+
+    <nav aria-label="Main">
+      <a href="index.html">Overview</a>
+      <a href="shacl-documentation.html">Data model</a>
+      <a href="query-guide.html" aria-current="page">Query guide</a>
+      <a href="https://github.com/blv-osav-usav/PSMV-RDF">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+$toc$
+    </nav>
+    <article class="content">
+$body$
+    </article>
+  </main>
+
+  <footer>
+    <div class="inner">
+      Data source: Swiss plant protection product registry, published on
+      <a href="https://lindas.admin.ch">LINDAS</a>.
+    </div>
+  </footer>
+</body>
+</html>

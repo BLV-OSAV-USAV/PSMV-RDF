@@ -81,8 +81,10 @@ jobs:
       - name: Build SPARQL query guide
         run: |
           pandoc docs/sparql-psmv-query-guide.md \
+            --from markdown+autolink_bare_uris \
             --standalone \
             --toc \
+            --template docs/query-guide-template.html \
             --metadata title="SPARQL Query Guide: Plant Protection Products" \
             -o site/query-guide.html
           cp docs/sparql-psmv-query-guide.md site/
@@ -91,7 +93,7 @@ jobs:
       - name: Add landing page
         run: |
           test -f site/shacl-documentation.html
-          cp docs/index.html docs/swiss-logo.svg site/
+          cp docs/index.html docs/style.css docs/swiss-logo.svg site/
 
       - name: Show what will be deployed
         run: |
