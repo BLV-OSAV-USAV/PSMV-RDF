@@ -1,30 +1,55 @@
 # Contributing to PSMV-RDF
 
-We welcome contributions to the PSMV-RDF project. To ensure a smooth collaboration and maintain code quality, please adhere to the following workflow.
+Thank you for helping to improve PSMV-RDF. Please follow these steps so that your change can be reviewed and merged quickly.
 
-## Open an issue
+## 1. Open an issue
 
-Before writing any code, **open a GitHub Issue** to discuss the proposed change.
-Whether it is a bug fix, feature request, or architectural adjustment, establish the scope in an issue first.
+[Open an issue](https://github.com/BLV-OSAV-USAV/PSMV-RDF/issues) **before you write any code**. Describe the bug, feature or change, so that we can agree on the scope first.
 
-## Create a branch
+## 2. Create a branch
 
-Create a new branch for your specific task. Let GitHub autogenerate the branch name based on an issue; that way it's clear what you're trying to do on said branch.
+Create the branch from the issue (**Development > Create a branch**). GitHub then names it after the issue, which makes its purpose clear.
 
-## Submit a pull request
+## 3. Make and test your change
 
-Once your work is ready:
+Set up the project as described in the [README](README.md#run-the-pipeline-locally). Before you push, run:
 
-1. Open a draft PR against the `main` branch.
-2. Summarize your changes clearly in the description.
-3. Link the PR to the issue it resolves (e.g. `Closes #42`).
-4. Ensure there are no merge conflicts and all tests are passed before you change to status to standard pull request.
+```bash
+uv run python -m service.pipeline
+uv run pytest -v
+```
+
+Do not edit files in `rdf/processed/`. The pipeline generates them.
+
+## 4. Submit a pull request
+
+1. Open a **draft** pull request against `main`.
+2. Summarize what you changed and why.
+3. Link the issue it resolves, for example `Closes #42`.
+4. When there are no merge conflicts and all tests pass, mark it as **Ready for review**.
+
+## Commit messages
+
+Use [Conventional Commits](https://www.conventionalcommits.org/). They determine the next version number and the changelog.
+
+| Commit | Before 1.0.0 | From 1.0.0 |
+|---|---|---|
+| `fix: ...` | patch | patch |
+| `feat: ...` | patch | minor |
+| `feat!: ...` (breaking change) | minor | major |
+
+Use `docs: ...`, `ci: ...` or `chore: ...` for everything else.
 
 ## Ontology naming conventions
 
-Aligning with standard Semantic Web conventions, we enforce the following casing rules for URI local names:
+| Element | Style | Example |
+|---|---|---|
+| Classes (`owl:Class`) | PascalCase | `:ApplicationArea` |
+| Properties (`owl:ObjectProperty`, `owl:DatatypeProperty`) | camelCase | `:applicationArea` |
 
-- **Classes** (e.g., `owl:Class`): Use **PascalCase** (a.k.a. UpperCamelCase).
-- **Properties** (e.g., `owl:ObjectProperty`, `owl:DatatypeProperty`): Use **camelCase** (a.k.a. lowerCamelCase). Don't add verbs that don't increase the meaning of the property. Hence, `:indication` is preferred over `:hasIndication`.
+- Choose names that are meaningful and descriptive.
+- Leave out verbs that add no meaning: use `:indication`, not `:hasIndication`.
 
-Ensure identifiers are semantically meaningful and descriptive to facilitate readability and improve [DX](https://en.wikipedia.org/wiki/Developer_experience).
+## License
+
+By contributing, you agree that your contribution is published under the [GNU Affero General Public License v3.0](LICENSE).

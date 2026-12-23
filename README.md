@@ -54,12 +54,12 @@ flowchart LR
 
 ## Run the pipeline locally
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/). It installs the exact package versions from `uv.lock`.
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/). It installs the exact package versions from `uv.lock`. The project requires the uv version set under `required-version` in [pyproject.toml](pyproject.toml).
 
 ```bash
 git clone https://github.com/BLV-OSAV-USAV/PSMV-RDF.git
 cd PSMV-RDF
-uv sync --extra dev
+uv sync
 uv run python -m service.pipeline
 ```
 
@@ -102,6 +102,12 @@ uv run pytest -v
 ## Contributing
 
 Please open an [issue](https://github.com/BLV-OSAV-USAV/PSMV-RDF/issues) before you start. The workflow and the naming conventions for the ontology are described in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Copyright (C) 2026 Federal Food Safety and Veterinary Office (FSVO)
+
+The code is licensed under the [GNU Affero General Public License v3.0](LICENSE).
 
 ## Acknowledgments
 

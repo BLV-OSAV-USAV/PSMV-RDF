@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "psmv-rdf"
 version = "0.4.31"
 description = "Pipeline for converting the Swiss plant protection product registry (PSMV) into RDF linked data."
 readme = { file = "README.md", content-type = "text/markdown" }
-license = { file = "LICENSE" }
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
 authors = [
     { name = "BLV-OSAV-USAV" }
 ]
