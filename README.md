@@ -40,17 +40,25 @@ To query the graph from your own code:
 ## How it works
 
 ```mermaid
-flowchart LR
-    A[Registry export] --> B[CSV files]
-    B --> C[Python pipeline]
-    M[Mappings] --> C
-    O[Ontology] --> C
-    C --> D[RDF graph]
-    S[SHACL shapes] --> V{Validation}
-    D --> V
-    V --> L[LINDAS]
-    V --> R[Data release]
+flowchart TD
+    A[Registry CSV files] --> B[Clean and process data<br/>DuckDB]
+    M[Mappings] --> B
+    B --> C[RDF data by class]
+    C --> D[Merge and apply<br/>SPARQL rules]
+    O[Ontology] --> D
+    S[SHACL shapes] --> D
+    D --> G[graph.ttl]
+    G --> V[SHACL validation]
+    G --> I[LINDAS INT]
+    V -->|errors and warnings| W[Validation report]
+    I --> U[INT dashboard]
+    W --> F{FSVO approval}
+    U --> F
+    F -->|approved| P[LINDAS PROD]
+    F -->|approved| R[Monthly data release]
 ```
+
+New data goes to the LINDAS test environment (INT) first. The FSVO checks it in the INT dashboard, together with the validation report. Only after its approval is the data published on PROD.
 
 ## Run the pipeline locally
 
