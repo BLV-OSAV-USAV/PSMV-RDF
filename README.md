@@ -1,93 +1,114 @@
 # PSMV-RDF
-![Python](https://img.shields.io/badge/python-3.12+-blue)
-![License](https://img.shields.io/github/license/BLV-OSAV-USAV/PSMV-RDF)
-![Status](https://img.shields.io/badge/status-active--development-orange)
+
+**Swiss plant protection products as linked data.**
+
+[![Primary Pipeline](https://github.com/BLV-OSAV-USAV/PSMV-RDF/actions/workflows/psmv_rdf_primary_pipeline.yml/badge.svg)](https://github.com/BLV-OSAV-USAV/PSMV-RDF/actions/workflows/psmv_rdf_primary_pipeline.yml)
+[![SFTP files](https://img.shields.io/github/actions/workflow/status/BLV-OSAV-USAV/PSMV-RDF/check_ftp_files.yml?branch=main&label=SFTP%20files)](https://github.com/BLV-OSAV-USAV/PSMV-RDF/actions/workflows/check_ftp_files.yml)
+[![Data release](https://img.shields.io/github/v/release/BLV-OSAV-USAV/PSMV-RDF?filter=data-*&label=data)](https://github.com/BLV-OSAV-USAV/PSMV-RDF/releases)
 [![Docs](https://img.shields.io/badge/docs-github--pages-blue)](https://blv-osav-usav.github.io/PSMV-RDF/)
-![CI](https://github.com/BLV-OSAV-USAV/PSMV-RDF/actions/workflows/psmv_rdf_primary_pipeline.yml/badge.svg)
+![Python](https://img.shields.io/badge/python-3.12+-blue)
+[![License](https://img.shields.io/github/license/BLV-OSAV-USAV/PSMV-RDF)](LICENSE)
+
+PSMV-RDF converts the Swiss plant protection product registry to RDF and publishes it on [LINDAS](https://lindas.admin.ch/), the linked data service of the Swiss federal administration. It is maintained by the Federal Food Safety and Veterinary Office (FSVO).
 
 > [!NOTE]
-> This repository is under active development. Features, documentation, and structure will change frequently.
+> This project is under active development. The data model and structure can still change.
 
-## Plant Protection Products (PSMV) as Linked Data
+## Use the data
 
-A Python module for converting Swiss plant protection product data from the source to RDF and publishing it to the LINDAS Linked Data Service.
+| I want to | Go to |
+|---|---|
+| Search products without writing code | [Dashboard](https://www.dashboard.blv.admin.ch/plants/plant-protection/psm) |
+| Copy ready-made queries | [SPARQL query guide](https://blv-osav-usav.github.io/PSMV-RDF/query-guide.html) |
+| Understand the data model | [SHACL documentation](https://blv-osav-usav.github.io/PSMV-RDF/shacl-documentation.html) or [ontology diagram](https://service.tib.eu/webvowl/#iri=https://raw.githubusercontent.com/BLV-OSAV-USAV/PSMV-RDF/refs/heads/main/rdf/ontology/core.ttl) |
+| Download the whole graph | [Releases](https://github.com/BLV-OSAV-USAV/PSMV-RDF/releases) |
 
-## Reproduce the data integration pipeline
+Try an example in the SPARQL editor:
 
-> If `uv` is not yet installed: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+- [List some products][query-products]
+- [List all products containing sulphur][query-sulphur]
+- [Which products can be used on sweet corn against thrips?][query-thrips]
 
-1. Install the project and its development dependencies
+To query the graph from your own code:
 
-    ``` bash
-    uv sync --extra dev
-    ```
+| | |
+|---|---|
+| **Endpoint** | `https://lindas.admin.ch/query` |
+| **Graph** | `https://lindas.admin.ch/fsvo/plant-protection-products` |
+| **Namespace** | `https://agriculture.ld.admin.ch/plant-protection/` |
 
-    This creates the virtual environment in `.venv` and installs the package in editable mode, using the exact versions from `uv.lock`.
+## How it works
 
-2. Start the data integration pipeline
-
-    ``` bash
-    uv run python -m service.pipeline
-    ```
-
-3. Run the tests
-
-    ``` bash
-    uv run pytest -v
-    ```
-    
-
-## Project Structure
-
-``` bash
-psmv-rdf/
-├── .github/
-│   └── workflows/  # github actions
-├── data/           # any non-RDF data files, used as input data
-│   ├── mapping/    # yaml mapping files
-│   ├── namespaces/ # 
-│   ├── processed/  # 
-│   └── mapping/    # input CSV files
-├── docs/           # project documentation
-├── rdf/
-│   ├── ontology/   # OWL ontology documentation
-│   ├── shapes/     # SHACL shapes, also used as data model documentation
-│   ├── data/       # the actual RDF data, split by classes
-│   ├── example/    # example turtle files used for reference
-│   └── processed/  # any automatically written/derived/merged turtle files
-├── services/
-│   └── pipeline.py       
-├── src/
-│    ├── sparql     # SPARQL queries and inference rules
-│    └── python/    # Python scripts for specific tasks
-├── tests/
-├── LICENSE
-├── README.md
-└── .gitignore
+```mermaid
+flowchart LR
+    A[Registry export] --> B[CSV files]
+    B --> C[Python pipeline]
+    M[Mappings] --> C
+    O[Ontology] --> C
+    C --> D[RDF graph]
+    S[SHACL shapes] --> V{Validation}
+    D --> V
+    V --> L[LINDAS]
+    V --> R[Data release]
 ```
 
-## Documentation
+## Run the pipeline locally
 
-All ontology documentation files are written to `rdf/ontology`.
-[You may inspect a visual representation of the ontology used here.](https://service.tib.eu/webvowl/#iri=https://raw.githubusercontent.com/BLV-OSAV-USAV/PSMV-RDF/refs/heads/main/rdf/ontology/core.ttl)
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/). It installs the exact package versions from `uv.lock`.
 
-A more restricted data model is written in SHACL and [can be inspected here](https://blv-osav-usav.github.io/PSMV-RDF/shacl-documentation.html).
+```bash
+git clone https://github.com/BLV-OSAV-USAV/PSMV-RDF.git
+cd PSMV-RDF
+uv sync --extra dev
+uv run python -m service.pipeline
+```
 
-> [!NOTE]
-> We should align the SHACL data model with this documentation: <https://github.com/user-attachments/files/28257903/177035312.Datenmodell.PSMV.docx>
+Run the tests:
 
-Project dependencies are listed in [pyproject.toml](pyproject.toml).
+```bash
+uv run pytest -v
+```
 
-## Example queries
+## Project structure
 
-[List some products](https://agriculture.ld.admin.ch/sparql/#query=PREFIX%20psmv%3A%20%3Chttps%3A%2F%2Fagriculture.ld.admin.ch%2Fplant-protection%2F%3E%0APREFIX%20schema%3A%20%3Chttp%3A%2F%2Fschema.org%2F%3E%0A%0ASELECT%20%3Fproduct%20%3Fname%20%3Fcode%0AFROM%20%3Chttps%3A%2F%2Flindas.admin.ch%2Ffsvo%2Fplant-protection-products%3E%0AWHERE%20%7B%0A%20%20%3Fproduct%20a%20psmv%3AProduct%20%3B%0A%20%20%20%20schema%3Aname%20%3Fname%20%3B%0A%20%20%20%20psmv%3AfederalAdmissionNumber%20%3Fcode%20.%0A%7D%0AORDER%20BY%20%3Fcode%0ALIMIT%2050&endpoint=https%3A%2F%2Fagriculture.ld.admin.ch%2Fquery&requestMethod=POST&tabTitle=Query&headers=%7B%7D&contentTypeConstruct=application%2Fn-triples%2C*%2F*%3Bq%3D0.9&contentTypeSelect=application%2Fsparql-results%2Bjson%2C*%2F*%3Bq%3D0.9&outputFormat=table)
+```text
+.
+├── .github/workflows/   GitHub Actions
+├── data/
+│   ├── raw/             input CSV files
+│   └── mapping/         YAML mapping files
+├── docs/                documentation website
+├── rdf/
+│   ├── ontology/        OWL ontology
+│   ├── shapes/          SHACL shapes (data model)
+│   ├── data/            RDF data, split by class
+│   ├── example/         example Turtle files
+│   └── processed/       generated files, do not edit
+├── service/             pipeline and LINDAS upload
+├── src/
+│   ├── python/          conversion scripts
+│   └── sparql/          SPARQL queries and inference rules
+└── tests/
+```
 
-[List all prodcuts containing sulphur](https://agriculture.ld.admin.ch/sparql/#query=PREFIX%20psmv%3A%20%3Chttps%3A%2F%2Fagriculture.ld.admin.ch%2Fplant-protection%2F%3E%0APREFIX%20schema%3A%20%3Chttp%3A%2F%2Fschema.org%2F%3E%0A%0ASELECT%20DISTINCT%20%3Fproduct%20%3Fname%0AWHERE%20%7B%0A%20%20GRAPH%20%3Chttps%3A%2F%2Flindas.admin.ch%2Ffsvo%2Fplant-protection-products%3E%20%7B%0A%0A%20%20%20%20%3Fproduct%20%3Fp%20%3Fingredient%20.%0A%20%20%20%20%3Fingredient%20psmv%3Asubstance%20%3Fsubstance%20.%0A%0A%20%20%20%20%3Fsubstance%20schema%3Aname%20%3Fname%20.%0A%0A%20%20%20%20FILTER(%0A%20%20%20%20%20%20REGEX(STR(%3Fname)%2C%20%22sulphur%22%2C%20%22i%22)%0A%20%20%20%20)%0A%20%20%7D%0A%7D&endpoint=https%3A%2F%2Fagriculture.ld.admin.ch%2Fquery&requestMethod=POST&tabTitle=Query%201&headers=%7B%7D&contentTypeConstruct=application%2Fn-triples%2C*%2F*%3Bq%3D0.9&contentTypeSelect=application%2Fsparql-results%2Bjson%2C*%2F*%3Bq%3D0.9&outputFormat=table)
+## Releases
 
-[Which products can be used for sweet corn when thrips are the target pest?](https://agriculture.ld.admin.ch/sparql/#query=PREFIX%20%3A%20%3Chttps%3A%2F%2Fagriculture.ld.admin.ch%2Fplant-protection%2F%3E%0APREFIX%20schema%3A%20%3Chttp%3A%2F%2Fschema.org%2F%3E%0A%0ASELECT%20DISTINCT%20%0A%20%20%3Fproduct%20%3FproductName%20%0A%20%20%3FcropName%20%0A%20%20%3FpestName%20%0A%20%20%3FareaName%0AWHERE%20%7B%0A%20%20GRAPH%20%3Chttps%3A%2F%2Flindas.admin.ch%2Ffsvo%2Fplant-protection-products%3E%20%7B%0A%0A%20%20%20%20%3Findication%20a%20%3AIndication%20%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Acrop%20%3Fcrop%20%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3AfullEffect%20%3Fpest%20%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3AapplicationArea%20%3Farea%20%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Aproduct%20%3Fproduct%20.%0A%0A%20%20%20%20%3Fproduct%20schema%3Aname%20%3FproductName%20.%0A%0A%20%20%20%20%3Fcrop%20a%20%3ACrop%20%3B%0A%20%20%20%20%20%20%20%20%20%20schema%3Aname%20%3FcropName%20.%0A%0A%20%20%20%20%3Fpest%20a%20%3APest%20%3B%0A%20%20%20%20%20%20%20%20%20%20schema%3Aname%20%3FpestName%20.%0A%0A%20%20%20%20%3Farea%20a%20%3AApplicationArea%20%3B%0A%20%20%20%20%20%20%20%20%20%20schema%3Aname%20%3FareaName%20.%0A%0A%20%20%20%20FILTER%20(%0A%20%20%20%20%20%20lang(%3FcropName)%20%3D%20%22de%22%20%26%26%0A%20%20%20%20%20%20CONTAINS(LCASE(%3FcropName)%2C%20%22zuckermais%22)%20%26%26%0A%20%20%20%20%20%20lang(%3FpestName)%20%3D%20%22de%22%20%26%26%0A%20%20%20%20%20%20CONTAINS(LCASE(%3FpestName)%2C%20%22thripse%22)%20%26%26%0A%20%20%20%20%20%20lang(%3FareaName)%20%3D%20%22de%22%0A%20%20%20%20)%0A%20%20%7D%0A%7D&endpoint=https%3A%2F%2Fagriculture.ld.admin.ch%2Fquery&requestMethod=POST&tabTitle=Query%202&headers=%7B%7D&contentTypeConstruct=application%2Fn-triples%2C*%2F*%3Bq%3D0.9&contentTypeSelect=application%2Fsparql-results%2Bjson%2C*%2F*%3Bq%3D0.9&outputFormat=table)
+| | Data release | Code release |
+|---|---|---|
+| **Content** | Monthly state of the registry, with the graph as a download | Changes to the pipeline, ontology or shapes |
+| **Tag** | `data-YYYY-MM` | Semantic version |
+| **Created by** | `Release Monthly Data` workflow, started manually | [Release Please](https://github.com/googleapis/release-please), from the commit messages |
 
-## Acknowledgments 
+## Contributing
+
+Please open an [issue](https://github.com/BLV-OSAV-USAV/PSMV-RDF/issues) before you start. The workflow and the naming conventions for the ontology are described in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Acknowledgments
 
 - Built with [rdflib](https://github.com/RDFLib/rdflib)
 - Integrates with [LINDAS](https://lindas.admin.ch/), the Swiss federal linked data service.
-- Orignial ontology and pipeline by Damian Oswald with [plant protection pipeline](https://github.com/blw-ofag-ufag/plant-protection)
+- Original ontology and pipeline by Damian Oswald with [plant protection pipeline](https://github.com/blw-ofag-ufag/plant-protection)
+
+[query-products]: https://agriculture.ld.admin.ch/sparql/#query=PREFIX%20psmv%3A%20%3Chttps%3A%2F%2Fagriculture.ld.admin.ch%2Fplant-protection%2F%3E%0APREFIX%20schema%3A%20%3Chttp%3A%2F%2Fschema.org%2F%3E%0A%0ASELECT%20%3Fproduct%20%3Fname%20%3Fcode%0AFROM%20%3Chttps%3A%2F%2Flindas.admin.ch%2Ffsvo%2Fplant-protection-products%3E%0AWHERE%20%7B%0A%20%20%3Fproduct%20a%20psmv%3AProduct%20%3B%0A%20%20%20%20schema%3Aname%20%3Fname%20%3B%0A%20%20%20%20psmv%3AfederalAdmissionNumber%20%3Fcode%20.%0A%7D%0AORDER%20BY%20%3Fcode%0ALIMIT%2050&endpoint=https%3A%2F%2Fagriculture.ld.admin.ch%2Fquery&requestMethod=POST&tabTitle=Query&headers=%7B%7D&contentTypeConstruct=application%2Fn-triples%2C*%2F*%3Bq%3D0.9&contentTypeSelect=application%2Fsparql-results%2Bjson%2C*%2F*%3Bq%3D0.9&outputFormat=table
+[query-sulphur]: https://agriculture.ld.admin.ch/sparql/#query=PREFIX%20psmv%3A%20%3Chttps%3A%2F%2Fagriculture.ld.admin.ch%2Fplant-protection%2F%3E%0APREFIX%20schema%3A%20%3Chttp%3A%2F%2Fschema.org%2F%3E%0A%0ASELECT%20DISTINCT%20%3Fproduct%20%3Fname%0AWHERE%20%7B%0A%20%20GRAPH%20%3Chttps%3A%2F%2Flindas.admin.ch%2Ffsvo%2Fplant-protection-products%3E%20%7B%0A%0A%20%20%20%20%3Fproduct%20%3Fp%20%3Fingredient%20.%0A%20%20%20%20%3Fingredient%20psmv%3Asubstance%20%3Fsubstance%20.%0A%0A%20%20%20%20%3Fsubstance%20schema%3Aname%20%3Fname%20.%0A%0A%20%20%20%20FILTER(%0A%20%20%20%20%20%20REGEX(STR(%3Fname)%2C%20%22sulphur%22%2C%20%22i%22)%0A%20%20%20%20)%0A%20%20%7D%0A%7D&endpoint=https%3A%2F%2Fagriculture.ld.admin.ch%2Fquery&requestMethod=POST&tabTitle=Query%201&headers=%7B%7D&contentTypeConstruct=application%2Fn-triples%2C*%2F*%3Bq%3D0.9&contentTypeSelect=application%2Fsparql-results%2Bjson%2C*%2F*%3Bq%3D0.9&outputFormat=table
+[query-thrips]: https://agriculture.ld.admin.ch/sparql/#query=PREFIX%20%3A%20%3Chttps%3A%2F%2Fagriculture.ld.admin.ch%2Fplant-protection%2F%3E%0APREFIX%20schema%3A%20%3Chttp%3A%2F%2Fschema.org%2F%3E%0A%0ASELECT%20DISTINCT%20%0A%20%20%3Fproduct%20%3FproductName%20%0A%20%20%3FcropName%20%0A%20%20%3FpestName%20%0A%20%20%3FareaName%0AWHERE%20%7B%0A%20%20GRAPH%20%3Chttps%3A%2F%2Flindas.admin.ch%2Ffsvo%2Fplant-protection-products%3E%20%7B%0A%0A%20%20%20%20%3Findication%20a%20%3AIndication%20%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Acrop%20%3Fcrop%20%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3AfullEffect%20%3Fpest%20%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3AapplicationArea%20%3Farea%20%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Aproduct%20%3Fproduct%20.%0A%0A%20%20%20%20%3Fproduct%20schema%3Aname%20%3FproductName%20.%0A%0A%20%20%20%20%3Fcrop%20a%20%3ACrop%20%3B%0A%20%20%20%20%20%20%20%20%20%20schema%3Aname%20%3FcropName%20.%0A%0A%20%20%20%20%3Fpest%20a%20%3APest%20%3B%0A%20%20%20%20%20%20%20%20%20%20schema%3Aname%20%3FpestName%20.%0A%0A%20%20%20%20%3Farea%20a%20%3AApplicationArea%20%3B%0A%20%20%20%20%20%20%20%20%20%20schema%3Aname%20%3FareaName%20.%0A%0A%20%20%20%20FILTER%20(%0A%20%20%20%20%20%20lang(%3FcropName)%20%3D%20%22de%22%20%26%26%0A%20%20%20%20%20%20CONTAINS(LCASE(%3FcropName)%2C%20%22zuckermais%22)%20%26%26%0A%20%20%20%20%20%20lang(%3FpestName)%20%3D%20%22de%22%20%26%26%0A%20%20%20%20%20%20CONTAINS(LCASE(%3FpestName)%2C%20%22thripse%22)%20%26%26%0A%20%20%20%20%20%20lang(%3FareaName)%20%3D%20%22de%22%0A%20%20%20%20)%0A%20%20%7D%0A%7D&endpoint=https%3A%2F%2Fagriculture.ld.admin.ch%2Fquery&requestMethod=POST&tabTitle=Query%202&headers=%7B%7D&contentTypeConstruct=application%2Fn-triples%2C*%2F*%3Bq%3D0.9&contentTypeSelect=application%2Fsparql-results%2Bjson%2C*%2F*%3Bq%3D0.9&outputFormat=table
