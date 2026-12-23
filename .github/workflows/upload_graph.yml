@@ -1,4 +1,4 @@
-name: Upload Graph to LINDAS
+name: Upload Graph to LINDAS INT and PROD
 
 on:
   workflow_dispatch:

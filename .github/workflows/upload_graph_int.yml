@@ -1,0 +1,43 @@
+name: Upload Graph to LINDAS INT
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upload-lindas-int
+  cancel-in-progress: false
+
+jobs:
+  upload-int:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libssh2-1-dev
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Run pipeline script
+        run: uv run python service/pipeline.py
+
+      - name: Upload to LINDAS INT
+        env:
+          LINDAS_USER: ${{ secrets.LINDAS_USER }}
+          LINDAS_PASSWORD_INT: ${{ secrets.LINDAS_PASSWORD_INT }}
+          ENDPOINT_INT: ${{ secrets.ENDPOINT_INT }}
+          GRAPH_INT: ${{ secrets.GRAPH_INT }}
+        run: uv run python service/upload_graph.py int
