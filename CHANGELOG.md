@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.31](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.30...psmv-rdf-v0.4.31) (2026-12-23)
+
+
+### Documentation
+
+* adapt the query guide to style ([e596a1e](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/e596a1eaad465cba9a7d72e0dcb57fbe1565629c))
+* add dashboard link ([f7c8a29](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/f7c8a292896d4b8fa84c32291291cecbe11d84c6))
+* redesign landing page and add federal logo ([8d172d8](https://github.com/BLV-OSAV-USAV/PSMV-RDF/commit/8d172d83ec91218c09c4f96cde480270ae051949))
+
 ## [0.4.30](https://github.com/BLV-OSAV-USAV/PSMV-RDF/compare/psmv-rdf-v0.4.29...psmv-rdf-v0.4.30) (2026-12-10)
 
 
